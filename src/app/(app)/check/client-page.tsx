@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { generateTailoredRecommendations, type GenerateTailoredRecommendationsOutput } from '@/ai/flows/generate-tailored-recommendations';
 import { InteractionList } from '@/components/results/interaction-list';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { getI18n, type I18n, type Locale } from '@/lib/i18n';
 import { useToast } from '@/hooks/use-toast';
 
@@ -32,10 +32,11 @@ export default function CheckInteractionClientPage() {
   const [medicationName, setMedicationName] = useState('');
   const fetchingMedicationRef = useRef<string | null>(null);
   const searchParams = useSearchParams();
+  const pathname = usePathname();
   const [i18n, setI18n] = useState<I18n | null>(null);
   const { toast } = useToast();
   
-  const locale = (searchParams.get('locale') as Locale) || 'en';
+  const locale = (pathname.split('/')[1] as Locale) || 'en';
   const medicationParam = searchParams.get('medication');
 
   useEffect(() => {

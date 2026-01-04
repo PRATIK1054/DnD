@@ -1,7 +1,7 @@
 
 'use client';
 
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Select,
   SelectContent,
@@ -29,15 +29,13 @@ const languages = [
 export default function LanguageSwitcher({ label }: { label: string }) {
     const router = useRouter();
     const pathname = usePathname();
-    const searchParams = useSearchParams();
-    const currentLocale = searchParams.get('locale') || 'en';
+    const currentLocale = pathname.split('/')[1] || 'en';
 
     const handleValueChange = (newLocale: string) => {
-        const current = new URLSearchParams(Array.from(searchParams.entries()));
-        current.set('locale', newLocale);
-        const search = current.toString();
-        const query = search ? `?${search}` : '';
-        router.push(`${pathname}${query}`);
+        const segments = pathname.split('/');
+        segments[1] = newLocale;
+        const newPath = segments.join('/');
+        router.push(newPath);
     };
 
     return (

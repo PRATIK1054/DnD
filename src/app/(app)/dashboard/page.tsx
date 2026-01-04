@@ -11,7 +11,7 @@ export default async function Dashboard() {
   const locale = headersList.get('x-locale') as 'en' | 'hi' | 'mr' || 'en';
   const { t } = await getI18n(locale);
   const userMedications = medications.filter(m => userProfile.medications.includes(m.id));
-  const today = new Date().toLocaleDateString();
+  const today = new Date().toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' });
 
   return (
     <>

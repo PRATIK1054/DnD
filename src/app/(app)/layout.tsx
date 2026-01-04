@@ -27,7 +27,7 @@ import {
 import { type I18n, getI18n, type Locale } from '@/lib/i18n';
 import NavItems from '@/components/layout/nav-items';
 import UserProfileLink from '@/components/layout/user-profile-link';
-import { useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useState, Suspense } from 'react';
 import LanguageSwitcher from '@/components/layout/language-switcher';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -83,8 +83,8 @@ function Header({ t }: { t: I18n['t'] }) {
 function Sidebar() {
     const [t, setT] = useState<I18n['t']>(() => (key: string) => key);
     const [isClient, setIsClient] = useState(false);
-    const searchParams = useSearchParams();
-    const locale = (searchParams.get('locale') as Locale) || 'en';
+    const pathname = usePathname();
+    const locale = (pathname.split('/')[1] as Locale) || 'en';
 
     useEffect(() => {
         setIsClient(true);
@@ -144,8 +144,8 @@ function Sidebar() {
 
 function AppLayoutContent({ children }: { children: React.ReactNode }) {
     const [t, setT] = useState<I18n['t']>(() => (key: string) => key);
-    const searchParams = useSearchParams();
-    const locale = (searchParams.get('locale') as Locale) || 'en';
+    const pathname = usePathname();
+    const locale = (pathname.split('/')[1] as Locale) || 'en';
 
     useEffect(() => {
         getI18n(locale).then(({ t }) => {

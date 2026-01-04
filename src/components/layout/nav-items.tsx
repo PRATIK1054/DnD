@@ -11,6 +11,7 @@ import {
   Pill,
   ScanLine,
 } from 'lucide-react';
+import { type Locale } from '@/lib/i18n';
 
 type NavTranslations = {
     dashboard: string;
@@ -38,15 +39,18 @@ const navItemsList: NavItem[] = [
 
 export default function NavItems({ navTranslations }: { navTranslations: NavTranslations }) {
     const pathname = usePathname();
+    const locale = (pathname.split('/')[1] as Locale) || 'en';
 
     return (
         <>
             {navItemsList.map((item) => {
-                const isActive = pathname.startsWith(item.href);
+                const itemPath = `/${locale}${item.href}`;
+                const isActive = pathname.startsWith(itemPath) || (item.href === '/dashboard' && pathname === `/${locale}`);
+                
                 return (
                     <Link
                         key={item.href}
-                        href={item.href}
+                        href={itemPath}
                         className={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary ${isActive ? 'bg-primary/10 text-primary font-semibold' : 'text-muted-foreground'
                             }`}
                     >
