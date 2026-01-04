@@ -10,6 +10,7 @@ const RecommendationSchema = z.object({
   foodName: z.string().describe('The name of the food this recommendation is for.'),
   description: z.string().describe('A one-sentence overview of the interaction and its primary risk.'),
   mechanismOfAction: z.array(z.string()).describe('A brief, step-by-step explanation of how the interaction occurs (max 3 steps).'),
+  patientActions: z.array(z.string()).describe('A list of actionable recommendations for the patient (e.g., "Avoid this food," "Speak to your doctor").'),
 });
 
 export const GenerateTailoredRecommendationsOutputSchema = z.object({
@@ -19,7 +20,7 @@ export const GenerateTailoredRecommendationsOutputSchema = z.object({
 
 export const TranslateRecommendationsInputSchema = z.object({
   recommendations: GenerateTailoredRecommendationsOutputSchema.describe('The recommendation object containing the text to be translated.'),
-  language: z.enum(['en', 'hi', 'mr', 'ta', 'te', 'kn', 'pa', 'bn', 'gu', 'ml', 'or', 'as']).describe('The target language for the output. en: English, hi: Hindi, mr: Marathi, ta: Tamil, te: Telugu, kn: Kannada, pa: Punjabi, bn: Bengali, gu: Gujarati, ml: Malayalam, or: Odia, as: Assamese.'),
+  language: z-enum(['en', 'hi', 'mr', 'ta', 'te', 'kn', 'pa', 'bn', 'gu', 'ml', 'or', 'as']).describe('The target language for the output. en: English, hi: Hindi, mr: Marathi, ta: Tamil, te: Telugu, kn: Kannada, pa: Punjabi, bn: Bengali, gu: Gujarati, ml: Malayalam, or: Odia, as: Assamese.'),
 });
 
 export const ExtractMedicationsFromImageInputSchema = z.object({

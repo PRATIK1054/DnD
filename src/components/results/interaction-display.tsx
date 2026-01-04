@@ -4,7 +4,7 @@
 import { useState, useEffect } from 'react';
 import { type GenerateTailoredRecommendationsOutput } from '@/ai/flows/generate-tailored-recommendations';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Sparkles, Volume2, Loader, Pause, Workflow, CheckCircle } from "lucide-react";
+import { Sparkles, Volume2, Loader, Pause, Workflow, CheckCircle, ShieldCheck } from "lucide-react";
 import { generateAudio } from '@/ai/flows/generate-audio';
 import { Button } from '../ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -81,6 +81,8 @@ export function InteractionDisplay({ recommendation }: { recommendation: Recomme
         }
     }
 
+    const hasLearnMore = recommendation.mechanismOfAction?.length > 0 || recommendation.patientActions?.length > 0;
+
     return (
         <Card className={`shadow-md bg-background border-l-4 border-primary`}>
           <CardHeader>
@@ -100,7 +102,7 @@ export function InteractionDisplay({ recommendation }: { recommendation: Recomme
               {recommendation.description}
             </CardDescription>
           </CardHeader>
-          {recommendation.mechanismOfAction && recommendation.mechanismOfAction.length > 0 && (
+          {hasLearnMore && (
             <>
               <Separator className="mx-6 w-auto" />
               <CardContent>
@@ -108,16 +110,42 @@ export function InteractionDisplay({ recommendation }: { recommendation: Recomme
                   <CollapsibleTrigger asChild>
                     <Button variant="link" className="p-0 h-auto text-muted-foreground">
                         <Workflow className="mr-2 h-4 w-4" />
-                        Show Mechanism of Action
+                        Learn More
                     </Button>
                   </CollapsibleTrigger>
-                  <CollapsibleContent className="pt-4 space-y-3">
-                    {recommendation.mechanismOfAction.map((step, index) => (
-                        <div key={index} className="flex items-start gap-3">
-                            <CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
-                            <p className="text-sm text-foreground">{step}</p>
+                  <CollapsibleContent className="pt-4 space-y-6">
+                    {recommendation.mechanismOfAction && recommendation.mechanismOfAction.length > 0 && (
+                        <div className="space-y-3">
+                            <h4 className="font-semibold text-foreground flex items-center gap-2">
+                                <Workflow className="h-5 w-5 text-primary" />
+                                Mechanism of Action
+                            </h4>
+                            <ul className="space-y-2 pl-2">
+                                {recommendation.mechanismOfAction.map((step, index) => (
+                                    <li key={index} className="flex items-start gap-3">
+                                        <CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                                        <p className="text-sm text-foreground">{step}</p>
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
-                    ))}
+                    )}
+                    {recommendation.patientActions && recommendation.patientActions.length > 0 && (
+                        <div className="space-y-3">
+                            <h4 className="font-semibold text-foreground flex items-center gap-2">
+                                <ShieldCheck className="h-5 w-5 text-primary" />
+                                Patient Recommendations
+                            </h4>
+                            <ul className="space-y-2 pl-2">
+                                {recommendation.patientActions.map((action, index) => (
+                                    <li key={index} className="flex items-start gap-3">
+                                        <CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                                        <p className="text-sm text-foreground">{action}</p>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
                   </CollapsibleContent>
                 </Collapsible>
               </CardContent>
