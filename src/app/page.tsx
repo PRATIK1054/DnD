@@ -1,6 +1,6 @@
 
-import { redirect } from 'next/navigation';
-
 export default function RootPage() {
-  redirect('/en');
+  // This redirect is now handled by the middleware.
+  // This page is no longer necessary but is kept to avoid breaking routing.
+  return null;
 }
