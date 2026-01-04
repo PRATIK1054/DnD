@@ -1,14 +1,15 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, Suspense } from 'react';
 import { InteractionForm } from "@/components/check/interaction-form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { generateTailoredRecommendations, type GenerateTailoredRecommendationsOutput } from '@/ai/flows/generate-tailored-recommendations';
 import { InteractionList } from '@/components/results/interaction-list';
 import { Skeleton } from '@/components/ui/skeleton';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { getI18n, type I18n, type Locale } from '@/lib/i18n';
 import { useToast } from '@/hooks/use-toast';
+import { useParams } from 'next/navigation';
 
 function LoadingSkeleton() {
     return (
@@ -25,17 +26,17 @@ function LoadingSkeleton() {
     );
 }
 
-export default function CheckInteractionPage() {
+function CheckInteractionClientPage() {
   const [results, setResults] = useState<GenerateTailoredRecommendationsOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [medicationName, setMedicationName] = useState('');
   const fetchingMedicationRef = useRef<string | null>(null);
   const searchParams = useSearchParams();
-  const pathname = usePathname();
+  const params = useParams();
   const [i18n, setI18n] = useState<I18n | null>(null);
   const { toast } = useToast();
   
-  const locale = (pathname.split('/')[1] as Locale) || 'en';
+  const locale = (params.locale as Locale) || 'en';
   const medicationParam = searchParams.get('medication');
 
   useEffect(() => {
@@ -43,13 +44,6 @@ export default function CheckInteractionPage() {
       setI18n(i18n);
     });
   }, [locale]);
-
-  useEffect(() => {
-    if (medicationParam && i18n) {
-        handleCheck(medicationParam);
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [medicationParam, i18n]);
 
   const handleCheck = async (medName: string) => {
     const currentRequest = `${medName}-${locale}`;
@@ -77,6 +71,14 @@ export default function CheckInteractionPage() {
       fetchingMedicationRef.current = null;
     }
   };
+
+  useEffect(() => {
+    if (medicationParam && i18n) {
+        handleCheck(medicationParam);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [medicationParam, i18n]);
+
 
   if (!i18n) {
     return <LoadingSkeleton />;
@@ -136,4 +138,13 @@ export default function CheckInteractionPage() {
       </div>
     </>
   );
+}
+
+
+export default function CheckInteractionPage() {
+    return (
+        <Suspense fallback={<LoadingSkeleton />}>
+            <CheckInteractionClientPage />
+        </Suspense>
+    )
 }

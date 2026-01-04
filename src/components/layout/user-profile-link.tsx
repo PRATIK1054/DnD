@@ -1,14 +1,14 @@
-
 'use client';
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
+import { usePathname, useParams } from 'next/navigation';
 import type { I18n, Locale } from '@/lib/i18n';
 
 export default function UserProfileLink({ t }: { t: I18n['t'] }) {
     const pathname = usePathname();
-    const locale = (pathname.split('/')[1] as Locale) || 'en';
+    const params = useParams();
+    const locale = (params.locale as Locale) || 'en';
     const profilePath = `/${locale}/profile`;
     const isActive = pathname === profilePath;
 

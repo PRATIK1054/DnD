@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Button } from "@/components/ui/button";
@@ -8,8 +7,13 @@ import { userProfile, medications as allMedications } from "@/lib/data";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
+import { useParams } from "next/navigation";
+import { type Locale } from "@/lib/i18n";
 
 export default function MedicationsPage() {
+    const params = useParams();
+    const locale = params.locale as Locale || 'en';
+
     const [userMedications, setUserMedications] = useState(
         allMedications.filter(m => userProfile.medications.includes(m.id))
     );
@@ -54,7 +58,7 @@ export default function MedicationsPage() {
                                 </div>
                                 <div className="flex items-center gap-2 self-end sm:self-center">
                                     <Button variant="outline" size="sm" asChild>
-                                        <Link href={`/check?medication=${encodeURIComponent(med.genericName)}`}>
+                                        <Link href={`/${locale}/check?medication=${encodeURIComponent(med.genericName)}`}>
                                             Check
                                         </Link>
                                     </Button>

@@ -1,8 +1,7 @@
-
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useParams } from 'next/navigation';
 import {
   BellRing,
   BookOpen,
@@ -39,13 +38,14 @@ const navItemsList: NavItem[] = [
 
 export default function NavItems({ navTranslations }: { navTranslations: NavTranslations }) {
     const pathname = usePathname();
-    const locale = (pathname.split('/')[1] as Locale) || 'en';
+    const params = useParams();
+    const locale = (params.locale as Locale) || 'en';
 
     return (
         <>
             {navItemsList.map((item) => {
                 const itemPath = `/${locale}${item.href}`;
-                const isActive = pathname.startsWith(itemPath) || (item.href === '/dashboard' && pathname === `/${locale}`);
+                const isActive = pathname === itemPath || (item.href === '/dashboard' && pathname === `/${locale}`);
                 
                 return (
                     <Link

@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -27,16 +26,15 @@ import {
 import { type I18n, getI18n, type Locale } from '@/lib/i18n';
 import NavItems from '@/components/layout/nav-items';
 import UserProfileLink from '@/components/layout/user-profile-link';
-import { usePathname } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { useEffect, useState, Suspense } from 'react';
 import LanguageSwitcher from '@/components/layout/language-switcher';
 import { Skeleton } from '@/components/ui/skeleton';
 
-
 function Header() {
   const [t, setT] = useState<I18n['t']>(() => (key: string) => key);
-  const pathname = usePathname();
-  const locale = (pathname.split('/')[1] as Locale) || 'en';
+  const params = useParams();
+  const locale = (params.locale as Locale) || 'en';
 
   useEffect(() => {
     getI18n(locale).then(({ t }) => {
@@ -81,9 +79,9 @@ function Header() {
         <DropdownMenuContent align="end">
           <DropdownMenuLabel>{t('myAccount')}</DropdownMenuLabel>
           <DropdownMenuSeparator />
-          <DropdownMenuItem asChild><Link href="/profile">{t('profile')}</Link></DropdownMenuItem>
+          <DropdownMenuItem asChild><Link href={`/${locale}/profile`}>{t('profile')}</Link></DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem asChild><Link href="/">{t('logout')}</Link></DropdownMenuItem>
+          <DropdownMenuItem asChild><Link href={`/${locale}/login`}>{t('logout')}</Link></DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </header>
@@ -93,8 +91,8 @@ function Header() {
 function Sidebar() {
     const [t, setT] = useState<I18n['t']>(() => (key: string) => key);
     const [isClient, setIsClient] = useState(false);
-    const pathname = usePathname();
-    const locale = (pathname.split('/')[1] as Locale) || 'en';
+    const params = useParams();
+    const locale = (params.locale as Locale) || 'en';
 
     useEffect(() => {
         setIsClient(true);
@@ -115,7 +113,7 @@ function Sidebar() {
   return (
     <>
       <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
-        <Link href="/" className="flex items-center gap-2 font-semibold">
+        <Link href={`/${locale}`} className="flex items-center gap-2 font-semibold">
           <Logo className="h-6 w-6 text-primary" />
           <span className="font-headline text-xl text-foreground">Dish &amp; Dose</span>
         </Link>

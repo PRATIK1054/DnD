@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
@@ -10,6 +9,8 @@ import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from '@/components/ui/skeleton';
 import { extractMedicationsFromImage, type ExtractMedicationsFromImageOutput } from '@/ai/flows/extract-medications-from-image';
 import Link from 'next/link';
+import { useParams } from 'next/navigation';
+import { type Locale } from '@/lib/i18n';
 
 type ScanState = 'idle' | 'scanning' | 'captured' | 'loading' | 'results';
 
@@ -22,6 +23,8 @@ export default function ScanPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+  const params = useParams();
+  const locale = params.locale as Locale || 'en';
 
   useEffect(() => {
     return () => {
@@ -211,7 +214,7 @@ export default function ScanPage() {
                                     {med}
                                 </span>
                                 <Button asChild variant="link" size="sm">
-                                    <Link href={`/check?medication=${encodeURIComponent(med)}`}>
+                                    <Link href={`/${locale}/check?medication=${encodeURIComponent(med)}`}>
                                         Check Interaction
                                     </Link>
                                 </Button>

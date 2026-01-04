@@ -1,6 +1,5 @@
-
+// This page is intentionally left blank. 
+// The middleware will handle redirecting the user to the correct localized homepage.
 export default function RootPage() {
-  // This redirect is now handled by the middleware.
-  // This page is no longer necessary but is kept to avoid breaking routing.
   return null;
 }

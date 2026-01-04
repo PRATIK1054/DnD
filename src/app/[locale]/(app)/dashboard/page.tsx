@@ -1,15 +1,13 @@
-
 import { Pill, History } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { userProfile, medications } from "@/lib/data";
-import { getI18n } from "@/lib/i18n";
+import { getI18n, type Locale } from "@/lib/i18n";
 import { headers } from "next/headers";
+import { type I18n } from "@/lib/i18n";
 
-export default async function Dashboard() {
-  const headersList = headers();
-  const locale = headersList.get('x-locale') as 'en' | 'hi' | 'mr' || 'en';
-  const { t } = await getI18n(locale);
+export default async function Dashboard({ params }: { params: { locale: Locale }}) {
+  const { t, locale }: I18n = await getI18n(params.locale);
   const userMedications = medications.filter(m => userProfile.medications.includes(m.id));
   const today = new Date().toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' });
 

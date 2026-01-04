@@ -1,4 +1,3 @@
-
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { type Locale } from '@/lib/i18n';
@@ -6,61 +5,54 @@ import { type Locale } from '@/lib/i18n';
 const locales: Locale[] = ['en', 'hi', 'mr', 'ta', 'te', 'kn', 'pa', 'bn', 'gu', 'ml', 'or', 'as'];
 const defaultLocale: Locale = 'en';
 
-const publicPaths = ['/login', '/signup'];
-
-function getLocale(request: NextRequest): Locale {
-    const pathname = request.nextUrl.pathname;
-    const pathLocale = locales.find(
-        (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
-    );
-
-    if (pathLocale) {
-        return pathLocale;
+function getLocaleFromRequest(request: NextRequest): Locale {
+    const acceptLanguage = request.headers.get('accept-language');
+    if (acceptLanguage) {
+        const languages = acceptLanguage.split(',').map(lang => lang.split(';')[0].toLowerCase());
+        for (const lang of languages) {
+            if (locales.includes(lang as Locale)) {
+                return lang as Locale;
+            }
+            const baseLang = lang.split('-')[0];
+            if (locales.includes(baseLang as Locale)) {
+                return baseLang as Locale;
+            }
+        }
     }
-    
-    // In the future, we can add more advanced locale detection here
-    // e.g., from headers or cookies.
     return defaultLocale;
 }
 
 export function middleware(request: NextRequest) {
     const { pathname } = request.nextUrl;
 
-    // Check if the path is for a static file, if so, do nothing.
+    // Check if the path is for a static file or API route, if so, do nothing.
     if (
         pathname.startsWith('/_next/') ||
         pathname.startsWith('/api/') ||
-        pathname.startsWith('/assets/') ||
-        pathname.includes('.') // a file extension
+        pathname.includes('.') 
     ) {
         return NextResponse.next();
     }
 
-    const currentLocale = getLocale(request);
-
-    // If the path already has a locale, just add the header and continue.
+    // Check if the pathname already has a locale prefix
     const pathnameHasLocale = locales.some(
         (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
     );
-    
+
     if (pathnameHasLocale) {
-        const response = NextResponse.next();
-        response.headers.set('x-locale', currentLocale);
-        return response;
+        return NextResponse.next();
     }
 
-    // If there is no locale, redirect to a path with the default locale.
+    // If there is no locale, redirect to a path with the detected or default locale.
+    const locale = getLocaleFromRequest(request);
     const url = request.nextUrl.clone();
-    url.pathname = `/${currentLocale}${pathname}`;
-    const response = NextResponse.redirect(url);
-    response.headers.set('x-locale', currentLocale);
-
-    return response;
+    url.pathname = `/${locale}${pathname}`;
+    return NextResponse.redirect(url);
 }
 
 export const config = {
   matcher: [
-    // Skip all internal paths (_next)
-    '/((?!_next/static|_next/image|assets|favicon.ico|sw.js).*)',
+    // Skip all internal paths (_next, api) and files with extensions (e.g. .ico)
+    '/((?!api|_next/static|_next/image|assets|favicon.ico|sw.js).*)',
   ],
 };

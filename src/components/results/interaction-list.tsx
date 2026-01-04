@@ -1,4 +1,3 @@
-
 'use client';
 
 import { type GenerateTailoredRecommendationsOutput } from '@/ai/flows/generate-tailored-recommendations';
@@ -38,6 +37,12 @@ export function InteractionList({
     );
   }
 
+  const sortedRecommendations = [...results.recommendations].sort((a, b) => {
+    const severityOrder = { severe: 0, moderate: 1, mild: 2 };
+    return severityOrder[a.severity] - severityOrder[b.severity];
+  });
+
+
   return (
       <div className="mt-4 space-y-6">
         <div>
@@ -49,8 +54,8 @@ export function InteractionList({
           </p>
         </div>
 
-        {results.recommendations.length > 0 ? (
-          results.recommendations.map((rec, index) => (
+        {sortedRecommendations.length > 0 ? (
+          sortedRecommendations.map((rec, index) => (
             <InteractionDisplay key={index} recommendation={rec} translations={translations} />
           ))
         ) : (

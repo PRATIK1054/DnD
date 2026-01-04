@@ -1,10 +1,10 @@
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { LoginForm } from "@/components/auth/login-form";
 import Link from "next/link";
 import { Logo } from "@/components/icons/logo";
+import { type Locale } from "@/lib/i18n";
 
-export default function LoginPage() {
+export default function LoginPage({ params }: { params: { locale: Locale }}) {
   return (
     <>
       <Card className="shadow-lg bg-card">
@@ -21,7 +21,7 @@ export default function LoginPage() {
       </Card>
       <p className="text-center text-sm text-muted-foreground mt-6">
         Don&apos;t have an account?{' '}
-        <Link href="/signup" className="text-primary hover:underline">
+        <Link href={`/${params.locale}/signup`} className="text-primary hover:underline">
           Sign up
         </Link>
       </p>
