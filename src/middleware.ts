@@ -4,60 +4,45 @@ import type { NextRequest } from 'next/server';
 import { type Locale } from '@/lib/i18n';
 
 const locales: Locale[] = ['en', 'hi', 'mr', 'ta', 'te', 'kn', 'pa', 'bn', 'gu', 'ml', 'or', 'as'];
+const defaultLocale: Locale = 'en';
 
 export function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
-
-  // Get locale from search params first
-  const searchParamLocale = searchParams.get('locale');
 
   // Check if there is any supported locale in the pathname
   const pathnameHasLocale = locales.some(
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
   );
 
-  let response;
-  let newLocale: Locale | null = null;
-
-  if (searchParamLocale && locales.includes(searchParamLocale as Locale)) {
-    // If locale is in search params, redirect to path-based locale
-    // e.g. /dashboard?locale=mr -> /mr/dashboard
-    newLocale = searchParamLocale as Locale;
-    const newPathname = pathname.startsWith('/_next') ? pathname : `/${newLocale}${pathname === '/' ? '' : pathname}`;
-    
-    const url = new URL(newPathname, request.url);
-    searchParams.delete('locale'); // Remove it after redirecting
-    url.search = searchParams.toString();
-    
-    response = NextResponse.redirect(url);
-
-  } else if (pathnameHasLocale) {
+  if (pathnameHasLocale) {
     const currentLocale = pathname.split('/')[1] as Locale;
-    newLocale = currentLocale;
-    // Let the request continue
-    response = NextResponse.next();
-  } else {
-    // Default to 'en' if no locale is present
-    newLocale = 'en';
-    const newPathname = pathname.startsWith('/_next') ? pathname : `/${newLocale}${pathname === '/' ? '' : pathname}`;
-    
+    const response = NextResponse.next();
+    response.headers.set('x-locale', currentLocale);
+    return response;
+  }
+
+  // Handle locale from search param
+  const searchParamLocale = searchParams.get('locale');
+  if (searchParamLocale && locales.includes(searchParamLocale as Locale)) {
+    const newPathname = `/${searchParamLocale}${pathname === '/' ? '' : pathname}`;
     const url = new URL(newPathname, request.url);
+    searchParams.delete('locale');
     url.search = searchParams.toString();
-
-    response = NextResponse.rewrite(url);
+    return NextResponse.redirect(url);
   }
 
-  // Set the header for Server Components
-  if (newLocale && response) {
-    response.headers.set('x-locale', newLocale);
-  }
-
+  // Redirect if there is no locale
+  const url = request.nextUrl.clone();
+  url.pathname = `/${defaultLocale}${pathname === '/' ? '' : pathname}`;
+  
+  const response = NextResponse.redirect(url);
+  response.headers.set('x-locale', defaultLocale);
   return response;
 }
 
 export const config = {
   matcher: [
-    // Skip all internal paths (_next)
-    '/((?!api|_next/static|_next/image|assets|favicon.ico|sw.js).*)',
+    // Skip all internal paths (_next) and auth pages
+    '/((?!api|_next/static|_next/image|assets|favicon.ico|sw.js|login|signup).*)',
   ],
 };
