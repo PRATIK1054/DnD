@@ -78,5 +78,115 @@
       "updatedTitle": "Reminder Updated",
       "updatedDescription": "Your reminder for {{medicationName}} has been saved."
     }
+  },
+  "history": {
+    "title": "Interaction History",
+    "comingSoon": "Coming Soon",
+    "description": "Your past interaction checks will be saved here."
+  },
+  "learn": {
+    "title": "Learn About Medication Safety",
+    "cardTitle": "Understanding Interactions",
+    "cardDescription": "Knowledge is the first step to safety. Learn more about how your food and medications can affect each other.",
+    "q1": "What does 'food-drug interaction' mean?",
+    "a1": "A food-drug interaction is when a food, beverage, or supplement changes the way a medicine works in your body. This can make the medicine less effective, increase its side effects, or even cause dangerous new symptoms. For example, some foods can block a medicine from being absorbed, while others can amplify its effects to toxic levels. This is why it's crucial to know which foods to be cautious of when taking certain medications.",
+    "q2": "What happens in the body if you miss a dosage?",
+    "a2": "Missing a dose can disrupt the steady level of medication your body needs to manage your health condition. For some drugs, like antibiotics or blood thinners, even one missed dose can reduce its effectiveness or increase health risks. Your body might not have enough of the drug to fight an infection, prevent a clot, or control blood pressure. Always consult your pharmacist or doctor about what to do if you miss a dose; the advice can vary significantly depending on the medication."
+  },
+  "profile": {
+    "title": "User Profile",
+    "cardTitle": "Personal Information",
+    "cardDescription": "Manage your personal details and account settings.",
+    "nameLabel": "Full Name",
+    "emailLabel": "Email Address",
+    "ageLabel": "Age",
+    "genderLabel": "Gender",
+    "genderPlaceholder": "Select gender",
+    "genderFemale": "Female",
+    "genderMale": "Male",
+    "genderOther": "Other",
+    "genderPreferNot": "Prefer not to say",
+    "saveButton": "Save Changes",
+    "toast": {
+      "title": "Profile Updated",
+      "description": "Your profile information has been saved."
+    }
+  },
+  "scan": {
+    "title": "Scan Prescription",
+    "idle": {
+      "title": "Scan Your Prescription",
+      "description": "Use your device's camera to scan a prescription, or upload an image to identify medications and check for interactions.",
+      "cameraButton": "Start Camera",
+      "uploadButton": "Upload Image"
+    },
+    "cameraUnsupported": "Your browser does not support camera access.",
+    "permissionDenied": "Please enable camera permissions in your browser settings.",
+    "captureButton": "Capture Prescription",
+    "cancelButton": "Cancel",
+    "analyzeButton": "Analyze Prescription",
+    "startOverButton": "Start Over",
+    "loading": {
+      "title": "Analyzing...",
+      "description": "Extracting medication information from your image."
+    },
+    "results": {
+      "title": "Extracted Medications",
+      "description": "We found the following medications in your prescription.",
+      "checkInteraction": "Check Interaction",
+      "noMedsFound": "No medications were identified. Please try with a clearer image.",
+      "scanAnother": "Scan Another Prescription"
+    },
+    "alert": {
+      "title": "Camera Access Required",
+      "description": "To scan a prescription, please allow camera access in your browser settings."
+    },
+    "toast": {
+      "cameraUnsupported": "Camera Not Supported",
+      "permissionDenied": "Camera Access Denied",
+      "analysisFailed": "Analysis Failed",
+      "analysisFailedDescription": "Could not extract medication information from the image. Please try again with a clearer picture."
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Dish And Dose",
+      "description": "Your guide to safe eating with medication.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "patient@example.com",
+      "passwordLabel": "Password",
+      "button": "Login",
+      "signupPrompt": "Don't have an account?",
+      "signupLink": "Sign up"
+    },
+    "signup": {
+      "title": "Create an Account",
+      "description": "Start your journey to safer eating today.",
+      "nameLabel": "Full Name",
+      "namePlaceholder": "Jane Doe",
+      "emailLabel": "Email",
+      "emailPlaceholder": "patient@example.com",
+      "passwordLabel": "Password",
+      "button": "Create Account",
+      "loginPrompt": "Already have an account?",
+      "loginLink": "Login"
+    }
+  },
+  "landing": {
+    "getStarted": "Get Started",
+    "tagline": "Your guide to safe eating with medication.",
+    "description": "Dish & Dose helps you understand potential interactions between your prescribed medications and the foods you consume, ensuring your path to wellness is safe and informed.",
+    "getStartedToday": "Get Started Today",
+    "features": {
+      "title": "Smart, Simple, and Safe",
+      "description": "Discover how Dish & Dose empowers you to take control of your health with powerful, easy-to-use features.",
+      "checker": "Interaction Checker",
+      "checkerDescription": "Instantly check for potential food-drug interactions to avoid adverse effects.",
+      "recommendations": "AI Recommendations",
+      "recommendationsDescription": "Get smart, AI-powered suggestions for safer dietary alternatives.",
+      "dashboard": "Personalized Dashboard",
+      "dashboardDescription": "Manage your medications, view your history, and set reminders all in one place."
+    },
+    "footer": "© {{year}} Dish & Dose. All rights reserved."
   }
 }
