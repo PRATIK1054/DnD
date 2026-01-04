@@ -10,9 +10,32 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { extractMedicationsFromImage, type ExtractMedicationsFromImageOutput } from '@/ai/flows/extract-medications-from-image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { type Locale } from '@/lib/i18n';
+import { getI18n, type I18n, type Locale } from '@/lib/i18n';
 
 type ScanState = 'idle' | 'scanning' | 'captured' | 'loading' | 'results';
+
+function LoadingSkeleton() {
+  return (
+    <>
+      <div className="flex items-center">
+        <Skeleton className="h-9 w-64" />
+      </div>
+      <Card className="mt-4 w-full">
+        <CardContent className="flex flex-1 items-center justify-center rounded-lg py-12 md:py-16">
+          <div className="flex flex-col items-center gap-4 text-center">
+            <Skeleton className="h-16 w-16" />
+            <Skeleton className="h-8 w-56" />
+            <Skeleton className="h-5 w-80" />
+            <div className="flex gap-4 pt-4">
+              <Skeleton className="h-12 w-36" />
+              <Skeleton className="h-12 w-36" />
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </>
+  );
+}
 
 export default function ScanPage() {
   const [scanState, setScanState] = useState<ScanState>('idle');
@@ -25,7 +48,12 @@ export default function ScanPage() {
   const { toast } = useToast();
   const params = useParams();
   const locale = params.locale as Locale || 'en';
+  const [i18n, setI18n] = useState<I18n | null>(null);
 
+  useEffect(() => {
+    getI18n(locale).then(setI18n);
+  }, [locale]);
+  
   useEffect(() => {
     return () => {
       if (videoRef.current?.srcObject) {
@@ -37,13 +65,15 @@ export default function ScanPage() {
 
   const getCameraPermission = async () => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      if (i18n) {
         toast({
             variant: 'destructive',
-            title: 'Camera Not Supported',
-            description: 'Your browser does not support camera access.',
+            title: i18n.t('scan.toast.cameraUnsupported'),
+            description: i18n.t('scan.cameraUnsupported'),
         });
-        setHasCameraPermission(false);
-        return;
+      }
+      setHasCameraPermission(false);
+      return;
     }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
@@ -55,11 +85,13 @@ export default function ScanPage() {
     } catch (error) {
       console.error('Error accessing camera:', error);
       setHasCameraPermission(false);
-      toast({
-        variant: 'destructive',
-        title: 'Camera Access Denied',
-        description: 'Please enable camera permissions in your browser settings.',
-      });
+      if (i18n) {
+        toast({
+          variant: 'destructive',
+          title: i18n.t('scan.toast.permissionDenied'),
+          description: i18n.t('scan.permissionDenied'),
+        });
+      }
       setScanState('idle');
     }
   };
@@ -106,11 +138,13 @@ export default function ScanPage() {
       setScanState('results');
     } catch (error) {
       console.error('Failed to extract medications:', error);
-      toast({
-        variant: "destructive",
-        title: "Analysis Failed",
-        description: "Could not extract medication information from the image. Please try again with a clearer picture.",
-      });
+      if (i18n) {
+        toast({
+          variant: "destructive",
+          title: i18n.t('scan.toast.analysisFailed'),
+          description: i18n.t('scan.toast.analysisFailedDescription'),
+        });
+      }
       setScanState('captured');
     }
   };
@@ -127,6 +161,12 @@ export default function ScanPage() {
     }
   };
 
+  if (!i18n) {
+    return <LoadingSkeleton />;
+  }
+
+  const { t } = i18n;
+
   const renderContent = () => {
     switch (scanState) {
       case 'idle':
@@ -134,19 +174,19 @@ export default function ScanPage() {
           <div className="flex flex-col items-center gap-4 text-center">
             <ScanLine className="h-16 w-16 text-muted-foreground" />
             <h3 className="text-2xl font-bold tracking-tight font-headline text-foreground">
-              Scan Your Prescription
+              {t('scan.idle.title')}
             </h3>
             <p className="text-sm text-muted-foreground max-w-sm">
-              Use your device's camera to scan a prescription, or upload an image to identify medications and check for interactions.
+              {t('scan.idle.description')}
             </p>
             <div className="flex gap-4 pt-4">
               <Button onClick={getCameraPermission} size="lg">
                 <Camera className="mr-2 h-5 w-5" />
-                Start Camera
+                {t('scan.idle.cameraButton')}
               </Button>
               <Button variant="outline" size="lg" onClick={() => fileInputRef.current?.click()}>
                 <Upload className="mr-2 h-5 w-5" />
-                Upload Image
+                {t('scan.idle.uploadButton')}
               </Button>
               <input
                   type="file"
@@ -158,9 +198,9 @@ export default function ScanPage() {
             </div>
             {hasCameraPermission === false && (
                 <Alert variant="destructive" className="mt-4 text-left">
-                    <AlertTitle>Camera Access Required</AlertTitle>
+                    <AlertTitle>{t('scan.alert.title')}</AlertTitle>
                     <AlertDescription>
-                        To scan a prescription, please allow camera access in your browser settings.
+                      {t('scan.alert.description')}
                     </AlertDescription>
                 </Alert>
             )}
@@ -170,8 +210,8 @@ export default function ScanPage() {
         return (
           <div className="w-full flex flex-col items-center gap-4">
             <video ref={videoRef} className="w-full max-w-md aspect-video rounded-md bg-black" autoPlay muted playsInline />
-            <Button onClick={handleCapture} size="lg" className="w-full max-w-md">Capture Prescription</Button>
-            <Button variant="ghost" onClick={reset}>Cancel</Button>
+            <Button onClick={handleCapture} size="lg" className="w-full max-w-md">{t('scan.captureButton')}</Button>
+            <Button variant="ghost" onClick={reset}>{t('scan.cancelButton')}</Button>
           </div>
         );
       case 'captured':
@@ -180,16 +220,16 @@ export default function ScanPage() {
             <img src={capturedImage!} alt="Captured prescription" className="w-full max-w-md rounded-md" />
             <Button onClick={processImage} size="lg" className="w-full max-w-md">
                 <Sparkles className="mr-2 h-5 w-5" />
-                Analyze Prescription
+                {t('scan.analyzeButton')}
             </Button>
-            <Button variant="ghost" onClick={reset}>Start Over</Button>
+            <Button variant="ghost" onClick={reset}>{t('scan.startOverButton')}</Button>
           </div>
         );
       case 'loading':
         return (
             <div className="flex flex-col items-center gap-4 text-center">
-                <h3 className="text-2xl font-bold tracking-tight font-headline text-foreground">Analyzing...</h3>
-                <p className="text-sm text-muted-foreground">Extracting medication information from your image.</p>
+                <h3 className="text-2xl font-bold tracking-tight font-headline text-foreground">{t('scan.loading.title')}</h3>
+                <p className="text-sm text-muted-foreground">{t('scan.loading.description')}</p>
                 <div className="w-full max-w-md space-y-4 pt-4">
                     <Skeleton className="h-12 w-full" />
                     <Skeleton className="h-12 w-full" />
@@ -202,8 +242,8 @@ export default function ScanPage() {
           <div className="w-full max-w-md flex flex-col items-center gap-6">
             <Card className="w-full bg-secondary">
                 <CardHeader>
-                    <CardTitle className="text-xl font-headline">Extracted Medications</CardTitle>
-                    <CardDescription>We found the following medications in your prescription.</CardDescription>
+                    <CardTitle className="text-xl font-headline">{t('scan.results.title')}</CardTitle>
+                    <CardDescription>{t('scan.results.description')}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
                     {extractedMeds?.medications && extractedMeds.medications.length > 0 ? (
@@ -215,19 +255,19 @@ export default function ScanPage() {
                                 </span>
                                 <Button asChild variant="link" size="sm">
                                     <Link href={`/${locale}/check?medication=${encodeURIComponent(med)}`}>
-                                        Check Interaction
+                                        {t('scan.results.checkInteraction')}
                                     </Link>
                                 </Button>
                             </div>
                         ))
                     ) : (
-                        <p className="text-muted-foreground text-center py-4">No medications were identified. Please try with a clearer image.</p>
+                        <p className="text-muted-foreground text-center py-4">{t('scan.results.noMedsFound')}</p>
                     )}
                 </CardContent>
             </Card>
             <Button variant="outline" onClick={reset}>
                 <X className="mr-2 h-4 w-4" />
-                Scan Another Prescription
+                {t('scan.results.scanAnother')}
             </Button>
           </div>
         );
@@ -239,7 +279,7 @@ export default function ScanPage() {
     <>
       <div className="flex items-center">
         <h1 className="text-lg font-semibold md:text-2xl font-headline text-foreground">
-          Scan Prescription
+          {t('scan.title')}
         </h1>
       </div>
       <Card className="mt-4 w-full">
