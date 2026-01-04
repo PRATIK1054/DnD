@@ -35,7 +35,7 @@ async function toWav(
 
 const GenerateAudioInputSchema = z.object({
     textToSpeak: z.string(),
-    language: z.string().describe('The BCP-47 language code for the audio output (e.g., "en-US", "hi-IN").'),
+    language: z.string().describe('The simple language code for the audio output (e.g., "en", "hi").'),
 });
 
 // List of BCP-47 language codes supported by the TTS model
@@ -79,7 +79,7 @@ const generateAudioFlow = ai.defineFlow(
           voiceConfig: {
             prebuiltVoiceConfig: { voiceName: 'Algenib' },
           },
-          languageCode: languageCode,
+          languageCode: languageCode, // Correctly nested language code
         },
       },
       prompt: textToSpeak,
