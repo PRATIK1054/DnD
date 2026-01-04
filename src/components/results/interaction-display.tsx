@@ -11,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible';
 import { Separator } from '../ui/separator';
 import { SeverityBadge, type Severity, type SeverityBadgeTranslations } from './severity-badge';
+import { type Locale } from '@/lib/i18n';
 
 type Recommendation = GenerateTailoredRecommendationsOutput['recommendations'][0];
 type AudioState = 'idle' | 'loading' | 'playing' | 'paused';
@@ -22,7 +23,7 @@ export type InteractionDisplayTranslations = SeverityBadgeTranslations & {
     listen: string;
 }
 
-export function InteractionDisplay({ recommendation, translations }: { recommendation: Recommendation; translations: InteractionDisplayTranslations }) {
+export function InteractionDisplay({ recommendation, translations, locale }: { recommendation: Recommendation; translations: InteractionDisplayTranslations, locale: Locale }) {
     const [audioState, setAudioState] = useState<AudioState>('idle');
     const [audio, setAudio] = useState<HTMLAudioElement | null>(null);
     const { toast } = useToast();
@@ -53,8 +54,13 @@ export function InteractionDisplay({ recommendation, translations }: { recommend
         if (audioState === 'idle') {
             setAudioState('loading');
             try {
-                const textToSpeak = `Interaction with ${recommendation.foodName}. ${recommendation.description}.`;
-                const audioDataUri = await generateAudio(textToSpeak);
+                const textToSpeak = `
+                    Interaction with ${recommendation.foodName}.
+                    Severity is ${recommendation.severity}.
+                    ${recommendation.description}.
+                    ${translations.patientRecommendations}: ${recommendation.patientActions.join('. ')}.
+                `;
+                const audioDataUri = await generateAudio({ textToSpeak, language: locale });
                 const newAudio = new Audio(audioDataUri);
                 
                 newAudio.onplay = () => setAudioState('playing');

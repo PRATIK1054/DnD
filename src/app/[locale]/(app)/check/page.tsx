@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef, useEffect, Suspense } from 'react';
@@ -133,6 +134,7 @@ function CheckInteractionClientPage() {
             results={results}
             medicationName={medicationName}
             translations={interactionListTranslations}
+            locale={locale}
           />
         )}
       </div>

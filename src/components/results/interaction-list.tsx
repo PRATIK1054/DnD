@@ -1,9 +1,11 @@
+
 'use client';
 
 import { type GenerateTailoredRecommendationsOutput } from '@/ai/flows/generate-tailored-recommendations';
 import { Card, CardContent } from '@/components/ui/card';
 import { InteractionDisplay, type InteractionDisplayTranslations } from './interaction-display';
 import { AlertTriangle } from 'lucide-react';
+import { type Locale } from '@/lib/i18n';
 
 export type InteractionListTranslations = InteractionDisplayTranslations & {
   noResultsTitle: string;
@@ -16,11 +18,13 @@ export type InteractionListTranslations = InteractionDisplayTranslations & {
 export function InteractionList({
   results,
   medicationName,
-  translations
+  translations,
+  locale,
 }: {
   results: GenerateTailoredRecommendationsOutput | null;
   medicationName: string;
   translations: InteractionListTranslations;
+  locale: Locale;
 }) {
 
   if (!results) {
@@ -56,7 +60,7 @@ export function InteractionList({
 
         {sortedRecommendations.length > 0 ? (
           sortedRecommendations.map((rec, index) => (
-            <InteractionDisplay key={index} recommendation={rec} translations={translations} />
+            <InteractionDisplay key={index} recommendation={rec} translations={translations} locale={locale} />
           ))
         ) : (
           <Card>

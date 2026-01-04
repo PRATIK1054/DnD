@@ -33,13 +33,18 @@ async function toWav(
   });
 }
 
+const GenerateAudioInputSchema = z.object({
+    textToSpeak: z.string(),
+    language: z.string().describe('The BCP-47 language code for the audio output (e.g., "en-US", "hi-IN").'),
+});
+
 const generateAudioFlow = ai.defineFlow(
   {
     name: 'generateAudioFlow',
-    inputSchema: z.string(),
+    inputSchema: GenerateAudioInputSchema,
     outputSchema: z.string(),
   },
-  async (textToSpeak) => {
+  async ({ textToSpeak, language }) => {
     const { media } = await ai.generate({
       model: googleAI.model('gemini-2.5-flash-preview-tts'),
       config: {
@@ -48,6 +53,7 @@ const generateAudioFlow = ai.defineFlow(
           voiceConfig: {
             prebuiltVoiceConfig: { voiceName: 'Algenib' },
           },
+          languageCode: language,
         },
       },
       prompt: textToSpeak,
@@ -67,6 +73,6 @@ const generateAudioFlow = ai.defineFlow(
   }
 );
 
-export async function generateAudio(textToSpeak: string): Promise<string> {
-    return generateAudioFlow(textToSpeak);
+export async function generateAudio(input: z.infer<typeof GenerateAudioInputSchema>): Promise<string> {
+    return generateAudioFlow(input);
 }
