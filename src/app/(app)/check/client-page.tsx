@@ -49,6 +49,7 @@ export default function CheckInteractionClientPage() {
     if (medicationParam && i18n) {
         handleCheck(medicationParam);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [medicationParam, i18n]);
 
   const handleCheck = async (medName: string) => {

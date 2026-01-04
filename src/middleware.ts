@@ -7,7 +7,7 @@ const locales: Locale[] = ['en', 'hi', 'mr', 'ta', 'te', 'kn', 'pa', 'bn', 'gu',
 const defaultLocale: Locale = 'en';
 
 export function middleware(request: NextRequest) {
-  const { pathname, searchParams } = request.nextUrl;
+  const { pathname } = request.nextUrl;
 
   // Check if there is any supported locale in the pathname
   const pathnameHasLocale = locales.some(
@@ -21,19 +21,9 @@ export function middleware(request: NextRequest) {
     return response;
   }
 
-  // Handle locale from search param
-  const searchParamLocale = searchParams.get('locale');
-  if (searchParamLocale && locales.includes(searchParamLocale as Locale)) {
-    const newPathname = `/${searchParamLocale}${pathname === '/' ? '' : pathname}`;
-    const url = new URL(newPathname, request.url);
-    searchParams.delete('locale');
-    url.search = searchParams.toString();
-    return NextResponse.redirect(url);
-  }
-
   // Redirect if there is no locale
   const url = request.nextUrl.clone();
-  url.pathname = `/${defaultLocale}${pathname === '/' ? '' : pathname}`;
+  url.pathname = `/${defaultLocale}${pathname}`;
   
   const response = NextResponse.redirect(url);
   response.headers.set('x-locale', defaultLocale);

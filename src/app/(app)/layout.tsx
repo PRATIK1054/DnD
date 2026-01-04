@@ -27,7 +27,7 @@ import {
 import { type I18n, getI18n, type Locale } from '@/lib/i18n';
 import NavItems from '@/components/layout/nav-items';
 import UserProfileLink from '@/components/layout/user-profile-link';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState, Suspense } from 'react';
 import LanguageSwitcher from '@/components/layout/language-switcher';
 import { Skeleton } from '@/components/ui/skeleton';
