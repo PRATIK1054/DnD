@@ -19,7 +19,7 @@ import { z } from 'genkit';
 export type GenerateTailoredRecommendationsInput = z.infer<typeof GenerateTailoredRecommendationsInputSchema>;
 export type GenerateTailoredRecommendationsOutput = z.infer<typeof GenerateTailoredRecommendationsOutputSchema>;
 
-const languageMap = {
+const languageMap: Record<z.infer<typeof GenerateTailoredRecommendationsInputSchema>['language'], string> = {
   en: 'English',
   hi: 'Hindi',
   mr: 'Marathi',
