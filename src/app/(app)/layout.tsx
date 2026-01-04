@@ -33,7 +33,17 @@ import LanguageSwitcher from '@/components/layout/language-switcher';
 import { Skeleton } from '@/components/ui/skeleton';
 
 
-function Header({ t }: { t: I18n['t'] }) {
+function Header() {
+  const [t, setT] = useState<I18n['t']>(() => (key: string) => key);
+  const pathname = usePathname();
+  const locale = (pathname.split('/')[1] as Locale) || 'en';
+
+  useEffect(() => {
+    getI18n(locale).then(({ t }) => {
+      setT(() => t);
+    });
+  }, [locale]);
+
   return (
     <header className="flex h-14 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
       <Sheet>
@@ -143,19 +153,9 @@ function Sidebar() {
 
 
 function AppLayoutContent({ children }: { children: React.ReactNode }) {
-    const [t, setT] = useState<I18n['t']>(() => (key: string) => key);
-    const pathname = usePathname();
-    const locale = (pathname.split('/')[1] as Locale) || 'en';
-
-    useEffect(() => {
-        getI18n(locale).then(({ t }) => {
-          setT(() => t);
-        });
-    }, [locale]);
-    
     return (
         <div className="flex flex-col bg-secondary">
-          <Header t={t} />
+          <Header />
           <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
             {children}
           </main>
