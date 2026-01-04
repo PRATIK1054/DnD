@@ -26,9 +26,9 @@
   "check": {
     "title": "इंटरेक्शन जांच",
     "cardTitle": "भोजन-दवा इंटरेक्शन की जांच करें",
-    "cardDescription": "संभावित इंटरेक्शन देखने के लिए एक दवा और एक भोजन दर्ज करें।",
-    "formPlaceholder": "जैसे, वारफेरिन, लिपिटर, या अंगूर",
-    "formButton": "जांचें"
+    "cardDescription": "संभावित भोजन इंटरैक्शन देखने के लिए एक दवा दर्ज करें।",
+    "formPlaceholder": "जैसे, वारफेरिन, लिसिनोप्रिल...",
+    "formButton": "इंटरेक्शन जांचें"
   },
   "results": {
     "noResultsTitle": "कोई परिणाम नहीं",
@@ -43,5 +43,22 @@
     "moderate": "मध्यम",
     "mild": "हल्का",
     "noInteractionsFound": "{{medicationName}} के लिए कोई महत्वपूर्ण भोजन-दवा इंटरेक्शन नहीं मिला।"
+  },
+  "medications": {
+    "title": "मेरी दवाएं",
+    "addButton": "दवा जोड़ें",
+    "listTitle": "आपकी दवा सूची",
+    "listDescription": "यह आपकी वर्तमान दवाओं की सूची है। आप इंटरेक्शन की जांच कर सकते हैं या उन्हें हटा सकते हैं।",
+    "checkButton": "जांचें",
+    "removeButton": "हटाएं",
+    "empty": {
+      "title": "कोई दवा नहीं जोड़ी गई",
+      "description": "उन्हें प्रबंधित करना शुरू करने के लिए अपनी दवाएं जोड़ें।",
+      "addButton": "अपनी पहली दवा जोड़ें"
+    },
+    "toast": {
+      "removedTitle": "दवा हटा दी गई",
+      "removedDescription": "{{medicationName}} को आपकी सूची से हटा दिया गया है।"
+    }
   }
 }

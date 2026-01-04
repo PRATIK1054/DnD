@@ -26,9 +26,9 @@
   "check": {
     "title": "Interaction Check",
     "cardTitle": "Check for Food-Drug Interactions",
-    "cardDescription": "Enter a drug and a food to see potential interactions.",
-    "formPlaceholder": "e.g., Warfarin, Lipitor, or Grapefruit",
-    "formButton": "Check"
+    "cardDescription": "Enter a drug to see potential food interactions.",
+    "formPlaceholder": "e.g., Warfarin, Lisinopril...",
+    "formButton": "Check Interactions"
   },
   "results": {
     "noResultsTitle": "No Results",
@@ -43,5 +43,22 @@
     "moderate": "Moderate",
     "mild": "Mild",
     "noInteractionsFound": "No significant food-drug interactions were found for {{medicationName}}."
+  },
+  "medications": {
+    "title": "My Medications",
+    "addButton": "Add Medication",
+    "listTitle": "Your Medication List",
+    "listDescription": "Here is a list of your current medications. You can check for interactions or remove them.",
+    "checkButton": "Check",
+    "removeButton": "Remove",
+    "empty": {
+      "title": "No Medications Added",
+      "description": "Add your medications to start managing them.",
+      "addButton": "Add Your First Medication"
+    },
+    "toast": {
+      "removedTitle": "Medication Removed",
+      "removedDescription": "{{medicationName}} has been removed from your list."
+    }
   }
 }
