@@ -82,10 +82,12 @@ function Header({ t }: { t: I18n['t'] }) {
 
 function Sidebar() {
     const [t, setT] = useState<I18n['t']>(() => (key: string) => key);
+    const [isClient, setIsClient] = useState(false);
     const searchParams = useSearchParams();
     const locale = (searchParams.get('locale') as Locale) || 'en';
 
     useEffect(() => {
+        setIsClient(true);
         getI18n(locale).then(({ t }) => {
           setT(() => t);
         });
@@ -110,12 +112,30 @@ function Sidebar() {
       </div>
       <div className="flex-1">
         <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
-          <NavItems navTranslations={navTranslations} />
+          {isClient ? (
+            <NavItems navTranslations={navTranslations} />
+          ) : (
+            <div className='space-y-2 pt-2'>
+              <Skeleton className="h-8 w-full" />
+              <Skeleton className="h-8 w-full" />
+              <Skeleton className="h-8 w-full" />
+              <Skeleton className="h-8 w-full" />
+            </div>
+          )}
         </nav>
       </div>
       <div className="mt-auto p-4 space-y-4 border-t">
-        <UserProfileLink t={t} />
-        <LanguageSwitcher label={t('language')} />
+        {isClient ? (
+          <>
+            <UserProfileLink t={t} />
+            <LanguageSwitcher label={t('language')} />
+          </>
+        ) : (
+          <div className='space-y-4'>
+            <Skeleton className="h-8 w-full" />
+            <Skeleton className="h-10 w-full" />
+          </div>
+        )}
       </div>
     </>
   );
@@ -165,7 +185,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
       <div className="hidden border-r bg-card md:block">
         <div className="flex h-full max-h-screen flex-col gap-2">
-            <Suspense fallback={<div>Loading...</div>}>
+            <Suspense fallback={<div className='p-4'><Skeleton className='h-8 w-full' /></div>}>
                 <Sidebar />
             </Suspense>
         </div>
