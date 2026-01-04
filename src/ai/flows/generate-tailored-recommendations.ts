@@ -46,9 +46,10 @@ const prompt = ai.definePrompt({
     You MUST provide a response that summarizes the most important and common food-drug interactions for this medication. For each interaction, you must provide the following information:
 
     1.  **foodName**: The name of the specific food, food group, or nutrient that interacts with the drug.
-    2.  **description**: A one-sentence overview of the interaction and its primary risk.
-    3.  **mechanismOfAction**: A brief, simplified step-by-step explanation of how the interaction occurs. This should be a maximum of 3 short steps.
-    4.  **patientActions**: A list of 2-3 short, actionable recommendations for the patient (e.g., "Avoid consuming grapefruit juice," "Monitor for increased bruising," "Consult your doctor before changing your diet").
+    2.  **severity**: The clinical severity of the interaction. You must classify it as one of the following: 'severe', 'moderate', or 'mild'.
+    3.  **description**: A one-sentence overview of the interaction and its primary risk.
+    4.  **mechanismOfAction**: A brief, simplified step-by-step explanation of how the interaction occurs. This should be a maximum of 3 short steps.
+    5.  **patientActions**: A list of 2-3 short, actionable recommendations for the patient (e.g., "Avoid consuming grapefruit juice," "Monitor for increased bruising," "Consult your doctor before changing your diet").
 
     Your goal is to be concise and provide only the most critical information.
 

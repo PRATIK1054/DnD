@@ -8,6 +8,7 @@ export const GenerateTailoredRecommendationsInputSchema = z.object({
 
 const RecommendationSchema = z.object({
   foodName: z.string().describe('The name of the food this recommendation is for.'),
+  severity: z.enum(['severe', 'moderate', 'mild']).describe('The severity of the interaction: "severe", "moderate", or "mild".'),
   description: z.string().describe('A one-sentence overview of the interaction and its primary risk.'),
   mechanismOfAction: z.array(z.string()).describe('A brief, step-by-step explanation of how the interaction occurs (max 3 steps).'),
   patientActions: z.array(z.string()).describe('A list of actionable recommendations for the patient (e.g., "Avoid this food," "Speak to your doctor").'),

@@ -4,12 +4,13 @@
 import { useState, useEffect } from 'react';
 import { type GenerateTailoredRecommendationsOutput } from '@/ai/flows/generate-tailored-recommendations';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Sparkles, Volume2, Loader, Pause, Workflow, CheckCircle, ShieldCheck } from "lucide-react";
+import { Volume2, Loader, Pause, Workflow, CheckCircle, ShieldCheck } from "lucide-react";
 import { generateAudio } from '@/ai/flows/generate-audio';
 import { Button } from '../ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible';
 import { Separator } from '../ui/separator';
+import { SeverityBadge, type Severity } from './severity-badge';
 
 type Recommendation = GenerateTailoredRecommendationsOutput['recommendations'][0];
 type AudioState = 'idle' | 'loading' | 'playing' | 'paused';
@@ -82,16 +83,23 @@ export function InteractionDisplay({ recommendation }: { recommendation: Recomme
     }
 
     const hasLearnMore = recommendation.mechanismOfAction?.length > 0 || recommendation.patientActions?.length > 0;
+    const severity = recommendation.severity as Severity;
+
+    const severityBorderColor = {
+        severe: 'border-chart-3',
+        moderate: 'border-chart-1',
+        mild: 'border-chart-2',
+    }[severity] || 'border-primary';
 
     return (
-        <Card className={`shadow-md bg-background border-l-4 border-primary`}>
+        <Card className={`shadow-md bg-background border-l-4 ${severityBorderColor}`}>
           <CardHeader>
             <div className="flex justify-between items-start">
-              <div className="flex-grow">
+              <div className="flex-grow space-y-2">
                 <CardTitle className="flex items-center gap-2 font-headline text-xl text-foreground">
-                    <Sparkles className="h-5 w-5 text-primary" />
                     {recommendation.foodName}
                 </CardTitle>
+                <SeverityBadge severity={severity} />
               </div>
               <Button variant="ghost" size="icon" onClick={handlePlayPause} disabled={audioState === 'loading'}>
                 {renderAudioIcon()}
