@@ -151,7 +151,7 @@
   "auth": {
     "login": {
       "title": "ડિશ અને ડોઝ",
-      "description": "દवा સાથે સુરक्षित ખાવા માટે તમારો માર્ગદર્ਸ਼ક.",
+      "description": "દवा સાથે સુરक्षित ખાવા માટે તમારો માર્ગદર્શક.",
       "emailLabel": "ઈમેલ",
       "emailPlaceholder": "patient@example.com",
       "passwordLabel": "પાસવર્ડ",
