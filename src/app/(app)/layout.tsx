@@ -142,17 +142,7 @@ function Sidebar() {
 };
 
 
-function AppLayoutContent({ children }: { children: React.ReactNode }) {
-    const [t, setT] = useState<I18n['t']>(() => (key: string) => key);
-    const pathname = usePathname();
-    const locale = (pathname.split('/')[1] as Locale) || 'en';
-
-    useEffect(() => {
-        getI18n(locale).then(({ t }) => {
-          setT(() => t);
-        });
-    }, [locale]);
-
+function AppLayoutContent({ t, children }: { t: I18n['t'], children: React.ReactNode }) {
     return (
         <div className="flex flex-col bg-secondary">
           <Header t={t} />
@@ -181,6 +171,16 @@ function AppLayoutSkeleton() {
 
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
+  const [t, setT] = useState<I18n['t']>(() => (key: string) => key);
+  const pathname = usePathname();
+  const locale = (pathname.split('/')[1] as Locale) || 'en';
+
+  useEffect(() => {
+      getI18n(locale).then(({ t }) => {
+        setT(() => t);
+      });
+  }, [locale]);
+  
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
       <div className="hidden border-r bg-card md:block">
@@ -191,7 +191,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
       </div>
       <Suspense fallback={<AppLayoutSkeleton />}>
-        <AppLayoutContent>
+        <AppLayoutContent t={t}>
           {children}
         </AppLayoutContent>
       </Suspense>
