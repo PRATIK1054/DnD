@@ -20,7 +20,7 @@ export const GenerateTailoredRecommendationsOutputSchema = z.object({
 
 export const TranslateRecommendationsInputSchema = z.object({
   recommendations: GenerateTailoredRecommendationsOutputSchema.describe('The recommendation object containing the text to be translated.'),
-  language: z-enum(['en', 'hi', 'mr', 'ta', 'te', 'kn', 'pa', 'bn', 'gu', 'ml', 'or', 'as']).describe('The target language for the output. en: English, hi: Hindi, mr: Marathi, ta: Tamil, te: Telugu, kn: Kannada, pa: Punjabi, bn: Bengali, gu: Gujarati, ml: Malayalam, or: Odia, as: Assamese.'),
+  language: z.enum(['en', 'hi', 'mr', 'ta', 'te', 'kn', 'pa', 'bn', 'gu', 'ml', 'or', 'as']).describe('The target language for the output. en: English, hi: Hindi, mr: Marathi, ta: Tamil, te: Telugu, kn: Kannada, pa: Punjabi, bn: Bengali, gu: Gujarati, ml: Malayalam, or: Odia, as: Assamese.'),
 });
 
 export const ExtractMedicationsFromImageInputSchema = z.object({
