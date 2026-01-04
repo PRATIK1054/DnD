@@ -2,22 +2,29 @@
 import en from '@/locales/en.json';
 import hi from '@/locales/hi.json';
 import mr from '@/locales/mr.json';
+import ta from '@/locales/ta.json';
+import te from '@/locales/te.json';
+import kn from '@/locales/kn.json';
+import pa from '@/locales/pa.json';
+import bn from '@/locales/bn.json';
+import gu from '@/locales/gu.json';
+import ml from '@/locales/ml.json';
+import or from '@/locales/or.json';
+import as from '@/locales/as.json';
 
 const translations = { 
   en, 
   hi, 
   mr,
-  // The following languages are supported by the AI but don't have static translations yet.
-  // The app will fall back to English for UI elements.
-  ta: en,
-  te: en,
-  kn: en,
-  pa: en,
-  bn: en,
-  gu: en,
-  ml: en,
-  or: en,
-  as: en,
+  ta,
+  te,
+  kn,
+  pa,
+  bn,
+  gu,
+  ml,
+  or,
+  as,
 };
 
 export type Locale = keyof typeof translations;
