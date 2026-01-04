@@ -38,6 +38,28 @@ const GenerateAudioInputSchema = z.object({
     language: z.string().describe('The BCP-47 language code for the audio output (e.g., "en-US", "hi-IN").'),
 });
 
+// List of BCP-47 language codes supported by the TTS model
+const supportedLanguages = [
+    'en-US', 'en-GB', 'en-IN', 'en-AU', 'es-ES', 'es-US', 'fr-FR', 'fr-CA', 'de-DE', 
+    'it-IT', 'ja-JP', 'pt-BR', 'ko-KR', 'ru-RU', 'nl-NL', 'pl-PL', 'sv-SE', 'tr-TR', 
+    'uk-UA', 'ar-XA', 'cmn-CN', 'cmn-TW', 'hi-IN', 'id-ID', 'vi-VN'
+];
+
+// Mapping from our app's simple language codes to the more specific BCP-47 codes
+const languageCodeMap: Record<string, string> = {
+    en: 'en-US',
+    hi: 'hi-IN',
+    bn: 'bn-IN', // Bengali (India) - Note: TTS may have limited support, fallback might occur
+    gu: 'gu-IN', // Gujarati (India) - Note: TTS may have limited support, fallback might occur
+    kn: 'kn-IN', // Kannada (India) - Note: TTS may have limited support, fallback might occur
+    ml: 'ml-IN', // Malayalam (India) - Note: TTS may have limited support, fallback might occur
+    mr: 'mr-IN', // Marathi (India) - Note: TTS may have limited support, fallback might occur
+    pa: 'pa-IN', // Punjabi (India) - Note: TTS may have limited support, fallback might occur
+    ta: 'ta-IN', // Tamil (India) - Note: TTS may have limited support, fallback might occur
+    te: 'te-IN', // Telugu (India) - Note: TTS may have limited support, fallback might occur
+};
+
+
 const generateAudioFlow = ai.defineFlow(
   {
     name: 'generateAudioFlow',
@@ -45,6 +67,10 @@ const generateAudioFlow = ai.defineFlow(
     outputSchema: z.string(),
   },
   async ({ textToSpeak, language }) => {
+    // Determine the language code to use, defaulting to en-US if not supported
+    const mappedLang = languageCodeMap[language] || language;
+    const languageCode = supportedLanguages.includes(mappedLang) ? mappedLang : 'en-US';
+
     const { media } = await ai.generate({
       model: googleAI.model('gemini-2.5-flash-preview-tts'),
       config: {
@@ -53,7 +79,7 @@ const generateAudioFlow = ai.defineFlow(
           voiceConfig: {
             prebuiltVoiceConfig: { voiceName: 'Algenib' },
           },
-          languageCode: language,
+          languageCode: languageCode,
         },
       },
       prompt: textToSpeak,
