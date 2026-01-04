@@ -43,7 +43,7 @@ const prompt = ai.definePrompt({
 
     The user is taking the medication: '{{medicationName}}'.
 
-    You MUST provide a response that summarizes the most important and common food-drug interactions for this medication. For each interaction, you must provide the following information:
+    You MUST provide a response that summarizes at least three of the most important and common food-drug interactions for this medication, unless fewer than three interactions are clinically known. For each interaction, you must provide the following information:
 
     1.  **foodName**: The name of the specific food, food group, or nutrient that interacts with the drug.
     2.  **severity**: The clinical severity of the interaction. You must classify it as one of the following: 'severe', 'moderate', or 'mild'.
