@@ -1,0 +1,82 @@
+
+{
+  "language": "ভাষা",
+  "userProfile": "ব্যৱহাৰকাৰীৰ প্ৰফাইল",
+  "myAccount": "মোৰ একাউণ্ট",
+  "profile": "প্ৰফাইল",
+  "logout": "লগ আউট",
+  "nav": {
+    "dashboard": "ডেশ্বব'ৰ্ড",
+    "interactionCheck": "আন্তঃক্ৰিয়া পৰীক্ষা",
+    "myMedications": "মোৰ ঔষধ",
+    "reminders": "সঁকিয়নি",
+    "scanPrescription": "প্ৰেছক্ৰিপশ্বন স্কেন কৰক",
+    "learn": "শিকক"
+  },
+  "dashboard": {
+    "welcome": "স্বাগতম",
+    "checkInteractions": "আন্তঃক্ৰিয়া পৰীক্ষা কৰক",
+    "currentMedications": "বৰ্তমানৰ ঔষধ",
+    "recentChecks": "শেহতীয়া পৰীক্ষাসমূহ",
+    "interaction": "আন্তঃক্ৰিয়া",
+    "checkedOn": "{{date}} তাৰিখে পৰীক্ষা কৰা হৈছে",
+    "reminders": "সঁকিয়নি",
+    "remindersDescription": "আপোনাৰ আগন্তুক ঔষধৰ সময়সূচী।"
+  },
+  "check": {
+    "title": "আন্তঃক্ৰিয়া পৰীক্ষা",
+    "cardTitle": "খাদ্য-ঔষধৰ আন্তঃক্ৰিয়া পৰীক্ষা কৰক",
+    "cardDescription": "সম্ভাব্য খাদ্যৰ আন্তঃক্ৰিয়া চাবলৈ এটা ঔষধৰ নাম দিয়ক।",
+    "formPlaceholder": "যেনে, ৱাৰফাৰিন, লিচিনোপ্ৰিল...",
+    "formButton": "আন্তঃক্ৰিয়া পৰীক্ষা কৰক"
+  },
+  "results": {
+    "noResultsTitle": "কোনো ফলাফল নাই",
+    "noResultsDescription": "কোনো আন্তঃক্ৰিয়া ফলাফল পোৱা নগ'ল। ইয়াৰ কাৰণ হ'ব পাৰে যে AI সেৱা উপলব্ধ নহয় বা কোনো গুৰুত্বপূৰ্ণ আন্তঃক্ৰিয়া নাই।",
+    "resultsTitle": "{{medicationName}}ৰ বাবে আন্তঃক্ৰিয়া ফলাফল",
+    "resultsDescription": "{{medicationName}}ৰ বাবে সম্ভাব্য খাদ্য আন্তঃক্ৰিয়া প্ৰদৰ্শন কৰা হৈছে।",
+    "learnMore": "অধিক জানক",
+    "mechanismOfAction": "কাৰ্যৰ পদ্ধতি",
+    "patientRecommendations": "ৰোগীৰ বাবে পৰামৰ্শ",
+    "listen": "আন্তঃক্ৰিয়া শুনক",
+    "severe": "গুৰুতৰ",
+    "moderate": "मध्यम",
+    "mild": "সৌম্য",
+    "noInteractionsFound": "{{medicationName}}ৰ বাবে কোনো গুৰুত্বপূৰ্ণ খাদ্য-ঔষধৰ আন্তঃক্ৰিয়া পোৱা নগ'ল।"
+  },
+  "medications": {
+    "title": "মোৰ ঔষধ",
+    "addButton": "ঔষধ যোগ দিয়ক",
+    "listTitle": "আপোনাৰ ঔষধৰ তালিকা",
+    "listDescription": "এইখন আপোনাৰ বৰ্তমানৰ ঔষধৰ তালিকা। আপুনি আন্তঃক্ৰিয়া পৰীক্ষা কৰিব পাৰে বা সেইবোৰ আঁতৰাব পাৰে।",
+    "checkButton": "পৰীক্ষা কৰক",
+    "removeButton": "আঁতৰাওক",
+    "empty": {
+      "title": "কোনো ঔষধ যোগ কৰা হোৱা নাই",
+      "description": "সেইবোৰ পৰিচালনা কৰিবলৈ আপোনাৰ ঔষধ যোগ দিয়ক।",
+      "addButton": "আপোনাৰ প্ৰথম ঔষধ যোগ দিয়ক"
+    },
+    "toast": {
+      "removedTitle": "ঔষধ আঁতৰোৱা হ'ল",
+      "removedDescription": "{{medicationName}} আপোনাৰ তালিকাৰ পৰা আঁতৰোৱা হৈছে।"
+    }
+  },
+  "reminders": {
+    "title": "ঔষধৰ সঁকিয়নি",
+    "cardTitle": "আপোনাৰ সঁকিয়নি সময়সূচী",
+    "cardDescription": "আপোনাৰ দৈনিক ঔষধৰ সঁকিয়নিসমূহ পৰিচালনা কৰক যাতে আপুনি সঠিক পথত থাকে।",
+    "updateButton": "আপডেট কৰক",
+    "addButton": "সঁকিয়নি যোগ দিয়ক",
+    "empty": {
+      "title": "কোনো ঔষধ যোগ কৰা হোৱা নাই",
+      "description": "সঁকিয়নি ছেট কৰিবলৈ আপোনাৰ প্ৰফাইলত ঔষধ যোগ দিয়ক।",
+      "addButton": "ঔষধ যোগ দিয়ক"
+    },
+    "toast": {
+      "addedTitle": "সঁকিয়নি যোগ কৰা হ'ল",
+      "addedDescription": "{{time}}ৰ বাবে এটা সঁকিয়নি ছেট কৰা হৈছে। আপুনি এতিয়া সময় ঠিক কৰিব পাৰে।",
+      "updatedTitle": "সঁকিয়নি আপডেট কৰা হ'ল",
+      "updatedDescription": "{{medicationName}}ৰ বাবে আপোনাৰ সঁকিয়নি সংৰক্ষণ কৰা হৈছে।"
+    }
+  }
+}

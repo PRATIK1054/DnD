@@ -1,0 +1,82 @@
+
+{
+  "language": "ਭਾਸ਼ਾ",
+  "userProfile": "ਉਪਭੋਗਤਾ ਪ੍ਰੋਫਾਈਲ",
+  "myAccount": "ਮੇਰਾ ਖਾਤਾ",
+  "profile": "ਪ੍ਰੋਫਾਈਲ",
+  "logout": "ਲੌਗ ਆਉਟ",
+  "nav": {
+    "dashboard": "ਡੈਸ਼ਬੋਰਡ",
+    "interactionCheck": "ਪ੍ਰਭਾਵ ਜਾਂਚ",
+    "myMedications": "ਮੇਰੀਆਂ ਦਵਾਈਆਂ",
+    "reminders": "ਯਾਦ-ਦਹਾਨੀਆਂ",
+    "scanPrescription": "ਨੁਸਖ਼ਾ ਸਕੈਨ ਕਰੋ",
+    "learn": "ਸਿੱਖੋ"
+  },
+  "dashboard": {
+    "welcome": "ਜੀ ਆਇਆਂ ਨੂੰ",
+    "checkInteractions": "ਪ੍ਰਭਾਵਾਂ ਦੀ ਜਾਂਚ ਕਰੋ",
+    "currentMedications": "ਮੌਜੂਦਾ ਦਵਾਈਆਂ",
+    "recentChecks": "ਹਾਲੀਆ ਜਾਂਚਾਂ",
+    "interaction": "ਪ੍ਰਭਾਵ",
+    "checkedOn": "{{date}} ਨੂੰ ਜਾਂਚਿਆ ਗਿਆ",
+    "reminders": "ਯਾਦ-ਦਹਾਨੀਆਂ",
+    "remindersDescription": "ਤੁਹਾਡੀ ਆਉਣ ਵਾਲੀ ਦਵਾਈ ਦੀ ਸਮਾਂ-ਸਾਰਣੀ।"
+  },
+  "check": {
+    "title": "ਪ੍ਰਭਾਵ ਜਾਂਚ",
+    "cardTitle": "ਭੋਜਨ-ਦਵਾਈ ਦੇ ਪ੍ਰਭਾਵਾਂ ਦੀ ਜਾਂਚ ਕਰੋ",
+    "cardDescription": "ਸੰਭਾਵੀ ਭੋਜਨ ਪ੍ਰਭਾਵਾਂ ਨੂੰ ਦੇਖਣ ਲਈ ਇੱਕ ਦਵਾਈ ਦਾਖਲ ਕਰੋ।",
+    "formPlaceholder": "ਜਿਵੇਂ ਕਿ, ਵਾਰਫਰੀਨ, ਲਿਸੀਨੋਪ੍ਰਿਲ...",
+    "formButton": "ਪ੍ਰਭਾਵਾਂ ਦੀ ਜਾਂਚ ਕਰੋ"
+  },
+  "results": {
+    "noResultsTitle": "ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ",
+    "noResultsDescription": "ਕੋਈ ਪ੍ਰਭਾਵ ਨਤੀਜਾ ਨਹੀਂ ਮਿਲਿਆ। ਇਹ ਇਸ ਲਈ ਹੋ ਸਕਦਾ ਹੈ ਕਿ AI ਸੇਵਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ ਜਾਂ ਕੋਈ ਮਹੱਤਵਪੂਰਨ ਪ੍ਰਭਾਵ ਮੌਜੂਦ ਨਹੀਂ ਹਨ।",
+    "resultsTitle": "{{medicationName}} ਲਈ ਪ੍ਰਭਾਵ ਨਤੀਜੇ",
+    "resultsDescription": "{{medicationName}} ਲਈ ਸੰਭਾਵੀ ਭੋਜਨ ਪ੍ਰਭਾਵਾਂ ਨੂੰ ਪ੍ਰਦਰਸ਼ਿਤ ਕਰ ਰਿਹਾ ਹੈ।",
+    "learnMore": "ਹੋਰ ਜਾਣੋ",
+    "mechanismOfAction": "ਕਿਰਿਆ ਦੀ ਵਿਧੀ",
+    "patientRecommendations": "ਮਰੀਜ਼ ਲਈ ਸਿਫਾਰਸ਼ਾਂ",
+    "listen": "ਪ੍ਰਭਾਵ ਸੁਣੋ",
+    "severe": "ਗੰਭੀਰ",
+    "moderate": "ਮੱਧਮ",
+    "mild": "ਹਲਕਾ",
+    "noInteractionsFound": "{{medicationName}} ਲਈ ਕੋਈ ਮਹੱਤਵਪੂਰਨ ਭੋਜਨ-ਦਵਾਈ ਪ੍ਰਭਾਵ ਨਹੀਂ ਮਿਲੇ।"
+  },
+  "medications": {
+    "title": "ਮੇਰੀਆਂ ਦਵਾਈਆਂ",
+    "addButton": "ਦਵਾਈ ਸ਼ਾਮਲ ਕਰੋ",
+    "listTitle": "ਤੁਹਾਡੀਆਂ ਦਵਾਈਆਂ ਦੀ ਸੂਚੀ",
+    "listDescription": "ਇਹ ਤੁਹਾਡੀਆਂ ਮੌਜੂਦਾ ਦਵਾਈਆਂ ਦੀ ਸੂਚੀ ਹੈ। ਤੁਸੀਂ ਪ੍ਰਭਾਵਾਂ ਦੀ ਜਾਂਚ ਕਰ ਸਕਦੇ ਹੋ ਜਾਂ ਉਹਨਾਂ ਨੂੰ ਹਟਾ ਸਕਦੇ ਹੋ।",
+    "checkButton": "ਜਾਂਚ ਕਰੋ",
+    "removeButton": "ਹਟਾਓ",
+    "empty": {
+      "title": "ਕੋਈ ਦਵਾਈ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤੀ ਗਈ",
+      "description": "ਉਹਨਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਆਪਣੀਆਂ ਦਵਾਈਆਂ ਸ਼ਾਮਲ ਕਰੋ।",
+      "addButton": "ਆਪਣੀ ਪਹਿਲੀ ਦਵਾਈ ਸ਼ਾਮਲ ਕਰੋ"
+    },
+    "toast": {
+      "removedTitle": "ਦਵਾਈ ਹਟਾ ਦਿੱਤੀ ਗਈ",
+      "removedDescription": "{{medicationName}} ਨੂੰ ਤੁਹਾਡੀ ਸੂਚੀ ਵਿੱਚੋਂ ਹਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ।"
+    }
+  },
+  "reminders": {
+    "title": "ਦਵਾਈ ਦੀਆਂ ਯਾਦ-ਦਹਾਨੀਆਂ",
+    "cardTitle": "ਤੁਹਾਡੀ ਯਾਦ-ਦਹਾਨੀ ਸਮਾਂ-ਸਾਰਣੀ",
+    "cardDescription": "ਟਰੈਕ 'ਤੇ ਰਹਿਣ ਲਈ ਆਪਣੀਆਂ ਰੋਜ਼ਾਨਾ ਦੀਆਂ ਦਵਾਈਆਂ ਦੀਆਂ ਯਾਦ-ਦਹਾਨੀਆਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ।",
+    "updateButton": "ਅੱਪਡੇਟ ਕਰੋ",
+    "addButton": "ਯਾਦ-ਦਹਾਨੀ ਸ਼ਾਮਲ ਕਰੋ",
+    "empty": {
+      "title": "ਕੋਈ ਦਵਾਈ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤੀ ਗਈ",
+      "description": "ਯਾਦ-ਦਹਾਨੀਆਂ ਸੈੱਟ ਕਰਨ ਲਈ ਆਪਣੀ ਪ੍ਰੋਫਾਈਲ ਵਿੱਚ ਦਵਾਈਆਂ ਸ਼ਾਮਲ ਕਰੋ।",
+      "addButton": "ਦਵਾਈਆਂ ਸ਼ਾਮਲ ਕਰੋ"
+    },
+    "toast": {
+      "addedTitle": "ਯਾਦ-ਦਹਾਨੀ ਸ਼ਾਮਲ ਕੀਤੀ ਗਈ",
+      "addedDescription": "{{time}} ਲਈ ਇੱਕ ਯਾਦ-ਦਹਾਨੀ ਸੈੱਟ ਕੀਤੀ ਗਈ ਹੈ। ਤੁਸੀਂ ਹੁਣ ਸਮਾਂ ਵਿਵਸਥਿਤ ਕਰ ਸਕਦੇ ਹੋ।",
+      "updatedTitle": "ਯਾਦ-ਦਹਾਨੀ ਅੱਪਡੇਟ ਕੀਤੀ ਗਈ",
+      "updatedDescription": "{{medicationName}} ਲਈ ਤੁਹਾਡੀ ਯਾਦ-ਦਹਾਨੀ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਗਈ ਹੈ।"
+    }
+  }
+}

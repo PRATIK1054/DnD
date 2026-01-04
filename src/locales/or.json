@@ -1,0 +1,82 @@
+
+{
+  "language": "ଭାଷା",
+  "userProfile": "ଉପଭୋକ୍ତା ପ୍ରୋଫାଇଲ୍",
+  "myAccount": "ମୋର ଖାତା",
+  "profile": "ପ୍ରୋଫାଇଲ୍",
+  "logout": "ଲଗ୍ ଆଉଟ୍",
+  "nav": {
+    "dashboard": "ଡ୍ୟାସବୋର୍ଡ",
+    "interactionCheck": "ଆନ୍ତଃକ୍ରିୟା ଯାଞ୍ଚ",
+    "myMedications": "ମୋର ଔଷଧ",
+    "reminders": "ସ୍ମାରକପତ୍ର",
+    "scanPrescription": "ପ୍ରେସକ୍ରିପସନ୍ ସ୍କାନ୍ କରନ୍ତୁ",
+    "learn": "ଶିଖନ୍ତୁ"
+  },
+  "dashboard": {
+    "welcome": "ସ୍ଵାଗତ",
+    "checkInteractions": "ଆନ୍ତଃକ୍ରିୟା ଯାଞ୍ଚ କରନ୍ତୁ",
+    "currentMedications": "ବର୍ତ୍ତମାନର ଔଷଧ",
+    "recentChecks": "ନିକଟ ଅତୀତର ଯାଞ୍ଚ",
+    "interaction": "ଆନ୍ତଃକ୍ରିୟା",
+    "checkedOn": "{{date}} ରେ ଯାଞ୍ଚ କରାଯାଇଛି",
+    "reminders": "ସ୍ମାରକପତ୍ର",
+    "remindersDescription": "ଆପଣଙ୍କର ଆଗାମୀ ଔଷଧ ସୂଚୀ।"
+  },
+  "check": {
+    "title": "ଆନ୍ତଃକ୍ରିୟା ଯାଞ୍ଚ",
+    "cardTitle": "ଖାଦ୍ୟ-ଔଷଧ ଆନ୍ତଃକ୍ରିୟା ପାଇଁ ଯାଞ୍ଚ କରନ୍ତୁ",
+    "cardDescription": "ସମ୍ଭାବ୍ୟ ଖାଦ୍ୟ ଆନ୍ତଃକ୍ରିୟା ଦେଖିବା ପାଇଁ ଏକ ଔଷଧ ପ୍ରବେଶ କରନ୍ତୁ।",
+    "formPlaceholder": "ଯଥା, ୱାରଫାରିନ୍, ଲିସିନୋପ୍ରିଲ୍...",
+    "formButton": "ଆନ୍ତଃକ୍ରିୟା ଯାଞ୍Ch କରନ୍ତୁ"
+  },
+  "results": {
+    "noResultsTitle": "କୌଣସି ଫଳାଫଳ ନାହିଁ",
+    "noResultsDescription": "କୌଣସି ଆନ୍ତଃକ୍ରିୟା ଫଳାଫଳ ମିଳିଲା ନାହିଁ। ଏହାର କାରଣ ହୋଇପାରେ ଯେ AI ସେବା ଅନୁପଲବ୍ଧ ଅଛି କିମ୍ବା କୌଣସି ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ଆନ୍ତଃକ୍ରିୟା ନାହିଁ।",
+    "resultsTitle": "{{medicationName}} ପାଇଁ ଆନ୍ତଃକ୍ରିୟା ଫଳାଫଳ",
+    "resultsDescription": "{{medicationName}} ପାଇଁ ସମ୍ଭାବ୍ୟ ଖାଦ୍ୟ ଆନ୍ତଃକ୍ରିୟା ପ୍ରଦର୍ଶନ କରୁଛି।",
+    "learnMore": "ଅଧିକ ଜାଣନ୍ତୁ",
+    "mechanismOfAction": "କାର୍ଯ୍ୟର ଯାନ୍ତ୍ରିକତା",
+    "patientRecommendations": "ରୋଗୀଙ୍କ ପାଇଁ ସୁପାରିଶ",
+    "listen": "ଆନ୍ତଃକ୍ରିୟା ଶୁଣନ୍ତୁ",
+    "severe": "ଗମ୍ଭୀର",
+    "moderate": "ମଧ୍ୟମ",
+    "mild": "ହାଲୁକା",
+    "noInteractionsFound": "{{medicationName}} ପାଇଁ କୌଣସି ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ଖାଦ୍ୟ-ଔଷଧ ଆନ୍ତଃକ୍ରିୟା ମିଳିଲା ନାହିଁ।"
+  },
+  "medications": {
+    "title": "ମୋର ଔଷଧ",
+    "addButton": "ଔଷଧ ଯୋଡନ୍ତୁ",
+    "listTitle": "ଆପଣଙ୍କ ଔଷଧ ତାଲିକା",
+    "listDescription": "ଏହା ଆପଣଙ୍କର ବର୍ତ୍ତମାନର ଔଷଧଗୁଡ଼ିକର ତାଲିକା। ଆପଣ ଆନ୍ତଃକ୍ରିୟା ପାଇଁ ଯାଞ୍ଚ କରିପାରିବେ କିମ୍ବା ସେଗୁଡ଼ିକୁ ହଟାଇପାରିବେ।",
+    "checkButton": "ଯାଞ୍ଚ କରନ୍ତୁ",
+    "removeButton": "ହଟାନ୍ତୁ",
+    "empty": {
+      "title": "କୌଣସି ଔଷଧ ଯୋଡାଯାଇ ନାହିଁ",
+      "description": "ସେଗୁଡ଼ିକୁ ପରିଚାଳନା କରିବା ଆରମ୍ଭ କରିବା ପାଇଁ ଆପଣଙ୍କ ଔଷଧ ଯୋଡନ୍ତୁ।",
+      "addButton": "ଆପଣଙ୍କ ପ୍ରଥମ ଔଷଧ ଯୋଡନ୍ତୁ"
+    },
+    "toast": {
+      "removedTitle": "ଔଷଧ ହଟାଗଲା",
+      "removedDescription": "{{medicationName}} ଆପଣଙ୍କ ତାଲିକାରୁ ହଟାଯାଇଛି।"
+    }
+  },
+  "reminders": {
+    "title": "ଔଷଧ ସ୍ମାରକପତ୍ର",
+    "cardTitle": "ଆପଣଙ୍କ ସ୍ମାରକପତ୍ର ସୂଚୀ",
+    "cardDescription": "ଟ୍ରାକରେ ରହିବା ପାଇଁ ଆପଣଙ୍କର ଦୈନିକ ଔଷଧ ସ୍ମାରକପତ୍ର ପରିଚାଳନା କରନ୍ତୁ।",
+    "updateButton": "ଅଦ୍ୟତନ କରନ୍ତୁ",
+    "addButton": "ସ୍ମାରକପତ୍ର ଯୋଡନ୍ତୁ",
+    "empty": {
+      "title": "କୌଣସି ଔଷଧ ଯୋଡାଯାଇ ନାହିଁ",
+      "description": "ସ୍ମାରକପତ୍ର ସେଟ୍ କରିବା ପାଇଁ ଆପଣଙ୍କ ପ୍ରୋଫାଇଲରେ ଔଷଧ ଯୋଡନ୍ତୁ।",
+      "addButton": "ଔଷଧ ଯୋଡନ୍ତୁ"
+    },
+    "toast": {
+      "addedTitle": "ସ୍ମାରକପତ୍ର ଯୋଡାଗଲା",
+      "addedDescription": "{{time}} ପାଇଁ ଏକ ସ୍ମାରକପତ୍ର ସେଟ୍ କରାଯାଇଛି। ଆପଣ ବର୍ତ୍ତମାନ ସମୟ ସଜାଡ଼ିପାରିବେ।",
+      "updatedTitle": "ସ୍ମାରକପତ୍ର ଅଦ୍ୟତନ କରାଗଲା",
+      "updatedDescription": "{{medicationName}} ପାଇଁ ଆପଣଙ୍କର ସ୍ମାରକପତ୍ର ସଂରକ୍ଷଣ କରାଯାଇଛି।"
+    }
+  }
+}

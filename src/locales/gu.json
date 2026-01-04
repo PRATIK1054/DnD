@@ -1,0 +1,82 @@
+
+{
+  "language": "ભાષા",
+  "userProfile": "વપરાશકર્તા પ્રોફાઇલ",
+  "myAccount": "મારું ખાતું",
+  "profile": "પ્રોફાઇલ",
+  "logout": "લૉગ આઉટ",
+  "nav": {
+    "dashboard": "ડેશબોર્ડ",
+    "interactionCheck": "આંતરક્રિયા તપાસ",
+    "myMedications": "મારી દવાઓ",
+    "reminders": "રિમાઇન્ડર્સ",
+    "scanPrescription": "પ્રિસ્ક્રિપ્શન સ્કેન કરો",
+    "learn": "શીખો"
+  },
+  "dashboard": {
+    "welcome": "સ્વાગત છે",
+    "checkInteractions": "આંતરક્રિયાઓ તપાસો",
+    "currentMedications": "વર્તમાન દવાઓ",
+    "recentChecks": "તાજેતરની તપાસો",
+    "interaction": "આંતરક્રિયા",
+    "checkedOn": "{{date}} ના રોજ તપાસ્યું",
+    "reminders": "રિમાઇન્ડર્સ",
+    "remindersDescription": "તમારું આગામી દવાઓનું સમયપત્રક."
+  },
+  "check": {
+    "title": "આંતરક્રિયા તપાસ",
+    "cardTitle": "ખોરાક-દવા આંતરક્રિયાઓ માટે તપાસો",
+    "cardDescription": "સંભવિત ખોરાક આંતરક્રિયાઓ જોવા માટે દવા દાખલ કરો.",
+    "formPlaceholder": "દા.ત., વોરફેરીન, લિસિનોપ્રિલ...",
+    "formButton": "આંતરક્રિયાઓ તપાસો"
+  },
+  "results": {
+    "noResultsTitle": "કોઈ પરિણામ નથી",
+    "noResultsDescription": "કોઈ આંતરક્રિયા પરિણામો મળ્યા નથી. આનું કારણ એ હોઈ શકે છે કે AI સેવા અનુપલબ્ધ છે અથવા કોઈ નોંધપાત્ર આંતરક્રિયાઓ અસ્તિત્વમાં નથી.",
+    "resultsTitle": "{{medicationName}} માટે આંતરક્રિયા પરિણામો",
+    "resultsDescription": "{{medicationName}} માટે સંભવિત ખોરાક આંતરક્રિયાઓ પ્રદર્શિત કરી રહ્યું છે.",
+    "learnMore": "વધુ જાણો",
+    "mechanismOfAction": "ક્રિયાની પદ્ધતિ",
+    "patientRecommendations": "દર્દી માટે ભલામણો",
+    "listen": "આંતરક્રિયા સાંભળો",
+    "severe": "ગંભીર",
+    "moderate": "મધ્યમ",
+    "mild": "હળવું",
+    "noInteractionsFound": "{{medicationName}} માટે કોઈ નોંધપાત્ર ખોરાક-દવા આંતરક્રિયાઓ મળી નથી."
+  },
+  "medications": {
+    "title": "મારી દવાઓ",
+    "addButton": "દવા ઉમેરો",
+    "listTitle": "તમારી દવાઓની સૂચિ",
+    "listDescription": "આ તમારી વર્તમાન દવાઓની સૂચિ છે. તમે આંતરક્રિયાઓ માટે તપાસ કરી શકો છો અથવા તેમને દૂર કરી શકો છો.",
+    "checkButton": "તપાસો",
+    "removeButton": "દૂર કરો",
+    "empty": {
+      "title": "કોઈ દવાઓ ઉમેરવામાં આવી નથી",
+      "description": "તેમને સંચાલિત કરવાનું શરૂ કરવા માટે તમારી દવાઓ ઉમેરો.",
+      "addButton": "તમારી પ્રથમ દવા ઉમેરો"
+    },
+    "toast": {
+      "removedTitle": "દવા દૂર કરવામાં આવી",
+      "removedDescription": "{{medicationName}} તમારી સૂચિમાંથી દૂર કરવામાં આવી છે."
+    }
+  },
+  "reminders": {
+    "title": "દવા રિમાઇન્ડર્સ",
+    "cardTitle": "તમારું રિમાઇન્ડર સમયપત્રક",
+    "cardDescription": "ટ્રેક પર રહેવા માટે તમારા દૈનિક દવા રિમાઇન્ડર્સનું સંચાલન કરો.",
+    "updateButton": "અપડેટ કરો",
+    "addButton": "રિમાઇન્ડર ઉમેરો",
+    "empty": {
+      "title": "કોઈ દવાઓ ઉમેરવામાં આવી નથી",
+      "description": "રિમાઇન્ડર્સ સેટ કરવા માટે તમારી પ્રોફાઇલમાં દવાઓ ઉમેરો.",
+      "addButton": "દવાઓ ઉમેરો"
+    },
+    "toast": {
+      "addedTitle": "રિમાઇન્ડર ઉમેરવામાં આવ્યું",
+      "addedDescription": "{{time}} માટે રિમાઇન્ડર સેટ કરવામાં આવ્યું છે. તમે હવે સમય સમાયોજિત કરી શકો છો.",
+      "updatedTitle": "રિમાઇન્ડર અપડેટ કરવામાં આવ્યું",
+      "updatedDescription": "{{medicationName}} માટે તમારું રિમાઇન્ડર સાચવવામાં આવ્યું છે."
+    }
+  }
+}

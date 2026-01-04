@@ -1,0 +1,82 @@
+
+{
+  "language": "భాష",
+  "userProfile": "వినియోగదారు ప్రొఫైల్",
+  "myAccount": "నా ఖాతా",
+  "profile": "ప్రొఫైల్",
+  "logout": "లాగ్ అవుట్",
+  "nav": {
+    "dashboard": "డాష్‌బోర్డ్",
+    "interactionCheck": "పరస్పర చర్య తనిఖీ",
+    "myMedications": "నా మందులు",
+    "reminders": "రిమైండర్‌లు",
+    "scanPrescription": "ప్రిస్క్రిప్షన్ స్కాన్ చేయండి",
+    "learn": "నేర్చుకోండి"
+  },
+  "dashboard": {
+    "welcome": "స్వాగతం",
+    "checkInteractions": "పరస్పర చర్యలను తనిఖీ చేయండి",
+    "currentMedications": "ప్రస్తుత మందులు",
+    "recentChecks": "ఇటీవలి తనిఖీలు",
+    "interaction": "పరస్పర చర్య",
+    "checkedOn": "{{date}}న తనిఖీ చేయబడింది",
+    "reminders": "రిమైండర్‌లు",
+    "remindersDescription": "మీ రాబోయే మందుల షెడ్యూల్."
+  },
+  "check": {
+    "title": "పరస్పర చర్య తనిఖీ",
+    "cardTitle": "ఆహారం-మందుల పరస్పర చర్యలను తనిఖీ చేయండి",
+    "cardDescription": "సంభావ్య ఆహార పరస్పర చర్యలను చూడటానికి ఒక మందును నమోదు చేయండి.",
+    "formPlaceholder": "ఉదా., వార్ఫరిన్, లిసినోప్రిల్...",
+    "formButton": "పరస్పర చర్యలను తనిఖీ చేయండి"
+  },
+  "results": {
+    "noResultsTitle": "ఫలితాలు లేవు",
+    "noResultsDescription": "పరస్పర చర్య ఫలితాలు కనుగొనబడలేదు. ఇది AI సేవ అందుబాటులో లేకపోవడం వల్ల లేదా ముఖ్యమైన పరస్పర చర్యలు లేకపోవడం వల్ల కావచ్చు.",
+    "resultsTitle": "{{medicationName}} కోసం పరస్పర చర్య ఫలితాలు",
+    "resultsDescription": "{{medicationName}} కోసం సంభావ్య ఆహార పరస్పర చర్యలను ప్రదర్శిస్తోంది.",
+    "learnMore": "మరింత తెలుసుకోండి",
+    "mechanismOfAction": "చర్య యొక్క యంత్రాంగం",
+    "patientRecommendations": "రోగి సిఫార్సులు",
+    "listen": "పరస్పర చర్యను వినండి",
+    "severe": "తీవ్రమైన",
+    "moderate": "మధ్యస్థ",
+    "mild": "తేలికపాటి",
+    "noInteractionsFound": "{{medicationName}} కోసం ముఖ్యమైన ఆహారం-మందుల పరస్పర చర్యలు కనుగొనబడలేదు."
+  },
+  "medications": {
+    "title": "నా మందులు",
+    "addButton": "మందును జోడించండి",
+    "listTitle": "మీ మందుల జాబితా",
+    "listDescription": "ఇది మీ ప్రస్తుత మందుల జాబితా. మీరు పరస్పర చర్యల కోసం తనిఖీ చేయవచ్చు లేదా వాటిని తీసివేయవచ్చు.",
+    "checkButton": "తనిఖీ చేయండి",
+    "removeButton": "తీసివేయండి",
+    "empty": {
+      "title": "మందులు ఏవీ జోడించబడలేదు",
+      "description": "వాటిని నిర్వహించడం ప్రారంభించడానికి మీ మందులను జోడించండి.",
+      "addButton": "మీ మొదటి మందును జోడించండి"
+    },
+    "toast": {
+      "removedTitle": "మందు తీసివేయబడింది",
+      "removedDescription": "{{medicationName}} మీ జాబితా నుండి తీసివేయబడింది."
+    }
+  },
+  "reminders": {
+    "title": "మందుల రిమైండర్‌లు",
+    "cardTitle": "మీ రిమైండర్ షెడ్యూల్",
+    "cardDescription": "ట్రాక్‌లో ఉండటానికి మీ రోజువారీ మందుల రిమైండర్‌లను నిర్వహించండి.",
+    "updateButton": "నవీకరించండి",
+    "addButton": "రిమైండర్‌ను జోడించండి",
+    "empty": {
+      "title": "మందులు ఏవీ జోడించబడలేదు",
+      "description": "రిమైండర్‌లను సెట్ చేయడానికి మీ ప్రొఫైల్‌కు మందులను జోడించండి.",
+      "addButton": "మందులను జోడించండి"
+    },
+    "toast": {
+      "addedTitle": "రిమైండర్ జోడించబడింది",
+      "addedDescription": "{{time}} కోసం రిమైండర్ సెట్ చేయబడింది. మీరు ఇప్పుడు సమయాన్ని సర్దుబాటు చేయవచ్చు.",
+      "updatedTitle": "రిమైండర్ నవీకరించబడింది",
+      "updatedDescription": "{{medicationName}} కోసం మీ రిమైండర్ సేవ్ చేయబడింది."
+    }
+  }
+}

@@ -1,0 +1,82 @@
+
+{
+  "language": "ভাষা",
+  "userProfile": "ব্যবহারকারীর প্রোফাইল",
+  "myAccount": "আমার অ্যাকাউন্ট",
+  "profile": "প্রোফাইল",
+  "logout": "লগ আউট",
+  "nav": {
+    "dashboard": "ড্যাশবোর্ড",
+    "interactionCheck": "মিথস্ক্রিয়া পরীক্ষা",
+    "myMedications": "আমার ওষুধ",
+    "reminders": "অনুস্মারক",
+    "scanPrescription": "প্রেসক্রিপশন স্ক্যান করুন",
+    "learn": "শিখুন"
+  },
+  "dashboard": {
+    "welcome": "স্বাগতম",
+    "checkInteractions": "মিথস্ক্রিয়া পরীক্ষা করুন",
+    "currentMedications": "বর্তমান ওষুধ",
+    "recentChecks": "সাম্প্রতিক পরীক্ষা",
+    "interaction": "মিথস্ক্রিয়া",
+    "checkedOn": "{{date}} তারিখে পরীক্ষা করা হয়েছে",
+    "reminders": "অনুস্মারক",
+    "remindersDescription": "আপনার আসন্ন ওষুধের সময়সূচী।"
+  },
+  "check": {
+    "title": "মিথস্ক্রিয়া পরীক্ষা",
+    "cardTitle": "খাদ্য-ওষুধের মিথস্ক্রিয়া পরীক্ষা করুন",
+    "cardDescription": "সম্ভাব্য খাদ্য মিথস্ক্রিয়া দেখতে একটি ওষুধ লিখুন।",
+    "formPlaceholder": "যেমন, ওয়ারফারিন, লিসিনোপ্রিল...",
+    "formButton": "মিথস্ক্রিয়া পরীক্ষা করুন"
+  },
+  "results": {
+    "noResultsTitle": "কোনো ফলাফল নেই",
+    "noResultsDescription": "কোনো মিথস্ক্রিয়া ফলাফল পাওয়া যায়নি। এর কারণ হতে পারে AI পরিষেবাটি উপলব্ধ নয় বা কোনো উল্লেখযোগ্য মিথস্ক্রিয়া নেই।",
+    "resultsTitle": "{{medicationName}} এর জন্য মিথস্ক্রিয়া ফলাফল",
+    "resultsDescription": "{{medicationName}} এর জন্য সম্ভাব্য খাদ্য মিথস্ক্রিয়া প্রদর্শন করা হচ্ছে।",
+    "learnMore": "আরও জানুন",
+    "mechanismOfAction": "ক্রিয়ার প্রক্রিয়া",
+    "patientRecommendations": "রোগীর জন্য সুপারিশ",
+    "listen": "মিথস্ক্রিয়া শুনুন",
+    "severe": "গুরুতর",
+    "moderate": "মাঝারি",
+    "mild": "মৃদু",
+    "noInteractionsFound": "{{medicationName}} এর জন্য কোনো উল্লেখযোগ্য খাদ্য-ওষুধের মিথস্ক্রিয়া পাওয়া যায়নি।"
+  },
+  "medications": {
+    "title": "আমার ওষুধ",
+    "addButton": "ওষুধ যোগ করুন",
+    "listTitle": "আপনার ওষুধের তালিকা",
+    "listDescription": "এটি আপনার বর্তমান ওষুধের তালিকা। আপনি মিথস্ক্রিয়া পরীক্ষা করতে বা সেগুলি সরাতে পারেন।",
+    "checkButton": "পরীক্ষা করুন",
+    "removeButton": "সরান",
+    "empty": {
+      "title": "কোনো ওষুধ যোগ করা হয়নি",
+      "description": "আপনার ওষুধগুলি পরিচালনা শুরু করতে যোগ করুন।",
+      "addButton": "আপনার প্রথম ওষুধ যোগ করুন"
+    },
+    "toast": {
+      "removedTitle": "ওষুধ সরানো হয়েছে",
+      "removedDescription": "{{medicationName}} আপনার তালিকা থেকে সরানো হয়েছে।"
+    }
+  },
+  "reminders": {
+    "title": "ওষুধের অনুস্মারক",
+    "cardTitle": "আপনার অনুস্মারক সময়সূচী",
+    "cardDescription": "ট্র্যাকে থাকতে আপনার দৈনিক ওষুধের অনুস্মারকগুলি পরিচালনা করুন।",
+    "updateButton": "আপডেট করুন",
+    "addButton": "অনুস্মারক যোগ করুন",
+    "empty": {
+      "title": "কোনো ওষুধ যোগ করা হয়নি",
+      "description": "অনুস্মারক সেট করতে আপনার প্রোফাইলে ওষুধ যোগ করুন।",
+      "addButton": "ওষুধ যোগ করুন"
+    },
+    "toast": {
+      "addedTitle": "অনুস্মারক যোগ করা হয়েছে",
+      "addedDescription": "{{time}} এর জন্য একটি অনুস্মারক সেট করা হয়েছে। আপনি এখন সময় সামঞ্জস্য করতে পারেন।",
+      "updatedTitle": "অনুস্মারক আপডেট করা হয়েছে",
+      "updatedDescription": "{{medicationName}} এর জন্য আপনার অনুস্মারক সংরক্ষণ করা হয়েছে।"
+    }
+  }
+}
