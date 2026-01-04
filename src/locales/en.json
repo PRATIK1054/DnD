@@ -60,5 +60,23 @@
       "removedTitle": "Medication Removed",
       "removedDescription": "{{medicationName}} has been removed from your list."
     }
+  },
+  "reminders": {
+    "title": "Medication Reminders",
+    "cardTitle": "Your Reminder Schedule",
+    "cardDescription": "Manage your daily medication reminders to stay on track.",
+    "updateButton": "Update",
+    "addButton": "Add Reminder",
+    "empty": {
+        "title": "No Medications Added",
+        "description": "Add medications to your profile to set reminders.",
+        "addButton": "Add Medications"
+    },
+    "toast": {
+        "addedTitle": "Reminder Added",
+        "addedDescription": "A reminder has been set for {{time}}. You can adjust the time now.",
+        "updatedTitle": "Reminder Updated",
+        "updatedDescription": "Your reminder for {{medicationName}} has been saved."
+    }
   }
 }

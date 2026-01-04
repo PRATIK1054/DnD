@@ -60,5 +60,23 @@
       "removedTitle": "दवा हटा दी गई",
       "removedDescription": "{{medicationName}} को आपकी सूची से हटा दिया गया है।"
     }
+  },
+  "reminders": {
+    "title": "दवा रिमाइंडर",
+    "cardTitle": "आपका रिमाइंडर शेड्यूल",
+    "cardDescription": "अपने दैनिक दवा रिमाइंडर को प्रबंधित करें ताकि आप ट्रैक पर बने रहें।",
+    "updateButton": "अपडेट करें",
+    "addButton": "रिमाइंडर जोड़ें",
+    "empty": {
+      "title": "कोई दवा नहीं जोड़ी गई",
+      "description": "रिमाइंडर सेट करने के लिए अपनी प्रोफ़ाइल में दवाएं जोड़ें।",
+      "addButton": "दवाएं जोड़ें"
+    },
+    "toast": {
+      "addedTitle": "रिमाइंडर जोड़ा गया",
+      "addedDescription": "{{time}} के लिए एक रिमाइंडर सेट किया गया है। अब आप समय समायोजित कर सकते हैं।",
+      "updatedTitle": "रिमाइंडर अपडेट किया गया",
+      "updatedDescription": "{{medicationName}} के लिए आपका रिमाइंडर सहेज लिया गया है।"
+    }
   }
 }
