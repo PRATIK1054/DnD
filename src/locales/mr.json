@@ -29,5 +29,19 @@
     "cardDescription": "संभाव्य आंतरक्रिया पाहण्यासाठी औषध आणि अन्न प्रविष्ट करा.",
     "formPlaceholder": "उदा. वॉरफेरिन, लिपिटर, किंवा द्राक्ष",
     "formButton": "तपासा"
+  },
+  "results": {
+    "noResultsTitle": "कोणतेही परिणाम नाहीत",
+    "noResultsDescription": "कोणतेही आंतरक्रिया परिणाम आढळले नाहीत. याचे कारण AI सेवा अनुपलब्ध असणे किंवा कोणतीही महत्त्वपूर्ण आंतरक्रिया अस्तित्वात नसणे असू शकते.",
+    "resultsTitle": "{{medicationName}} साठी आंतरक्रिया परिणाम",
+    "resultsDescription": "{{medicationName}} साठी संभाव्य अन्न आंतरक्रिया प्रदर्शित करत आहे.",
+    "learnMore": "अधिक जाणून घ्या",
+    "mechanismOfAction": "कारवाईची यंत्रणा",
+    "patientRecommendations": "रुग्णांसाठी शिफारसी",
+    "listen": "आंतरक्रिया ऐका",
+    "severe": "गंभीर",
+    "moderate": "मध्यम",
+    "mild": "सौम्य",
+    "noInteractionsFound": "{{medicationName}} साठी कोणतीही महत्त्वपूर्ण अन्न-औषध आंतरक्रिया आढळली नाही."
   }
 }

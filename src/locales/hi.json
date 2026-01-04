@@ -29,5 +29,19 @@
     "cardDescription": "संभावित इंटरेक्शन देखने के लिए एक दवा और एक भोजन दर्ज करें।",
     "formPlaceholder": "जैसे, वारफेरिन, लिपिटर, या अंगूर",
     "formButton": "जांचें"
+  },
+  "results": {
+    "noResultsTitle": "कोई परिणाम नहीं",
+    "noResultsDescription": "कोई इंटरेक्शन परिणाम नहीं मिला। यह इसलिए हो सकता है क्योंकि AI सेवा अनुपलब्ध है या कोई महत्वपूर्ण इंटरेक्शन मौजूद नहीं है।",
+    "resultsTitle": "{{medicationName}} के लिए इंटरेक्शन परिणाम",
+    "resultsDescription": "{{medicationName}} के लिए संभावित खाद्य इंटरैक्शन प्रदर्शित कर रहा है।",
+    "learnMore": "और जानें",
+    "mechanismOfAction": "कार्रवाई का तंत्र",
+    "patientRecommendations": "रोगी के लिए सिफारिशें",
+    "listen": "इंटरेक्शन सुनें",
+    "severe": "गंभीर",
+    "moderate": "मध्यम",
+    "mild": "हल्का",
+    "noInteractionsFound": "{{medicationName}} के लिए कोई महत्वपूर्ण भोजन-दवा इंटरेक्शन नहीं मिला।"
   }
 }

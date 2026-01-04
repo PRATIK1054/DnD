@@ -8,7 +8,7 @@ import { generateTailoredRecommendations, type GenerateTailoredRecommendationsOu
 import { InteractionList } from '@/components/results/interaction-list';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useSearchParams } from 'next/navigation';
-import { getI18n, type Locale } from '@/lib/i18n';
+import { getI18n, type I18n, type Locale } from '@/lib/i18n';
 import { useToast } from '@/hooks/use-toast';
 
 function LoadingSkeleton() {
@@ -32,7 +32,7 @@ export default function CheckInteractionClientPage() {
   const [medicationName, setMedicationName] = useState('');
   const fetchingMedicationRef = useRef<string | null>(null);
   const searchParams = useSearchParams();
-  const [t, setT] = useState<(key: string) => string>(() => (key: string) => key);
+  const [i18n, setI18n] = useState<I18n | null>(null);
   const { toast } = useToast();
   
   const locale = (searchParams.get('locale') as Locale) || 'en';
@@ -40,15 +40,15 @@ export default function CheckInteractionClientPage() {
 
   useEffect(() => {
     getI18n(locale).then(i18n => {
-      setT(() => i18n.t);
+      setI18n(i18n);
     });
   }, [locale]);
 
   useEffect(() => {
-    if (medicationParam) {
+    if (medicationParam && i18n) {
         handleCheck(medicationParam);
     }
-  }, [medicationParam, locale]);
+  }, [medicationParam, i18n]);
 
   const handleCheck = async (medName: string) => {
     const currentRequest = `${medName}-${locale}`;
@@ -75,6 +75,27 @@ export default function CheckInteractionClientPage() {
       setIsLoading(false);
       fetchingMedicationRef.current = null;
     }
+  };
+
+  if (!i18n) {
+    return <LoadingSkeleton />;
+  }
+
+  const { t } = i18n;
+
+  const interactionListTranslations = {
+    noResultsTitle: t('results.noResultsTitle'),
+    noResultsDescription: t('results.noResultsDescription'),
+    resultsTitle: t('results.resultsTitle'),
+    resultsDescription: t('results.resultsDescription'),
+    learnMore: t('results.learnMore'),
+    mechanismOfAction: t('results.mechanismOfAction'),
+    patientRecommendations: t('results.patientRecommendations'),
+    listen: t('results.listen'),
+    severe: t('results.severe'),
+    moderate: t('results.moderate'),
+    mild: t('results.mild'),
+    noInteractionsFound: t('results.noInteractionsFound'),
   };
 
   return (
@@ -108,6 +129,7 @@ export default function CheckInteractionClientPage() {
           <InteractionList
             results={results}
             medicationName={medicationName}
+            translations={interactionListTranslations}
           />
         )}
       </div>

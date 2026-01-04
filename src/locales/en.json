@@ -29,5 +29,19 @@
     "cardDescription": "Enter a drug and a food to see potential interactions.",
     "formPlaceholder": "e.g., Warfarin, Lipitor, or Grapefruit",
     "formButton": "Check"
+  },
+  "results": {
+    "noResultsTitle": "No Results",
+    "noResultsDescription": "No interaction results were found. This could be because the AI service is unavailable or no significant interactions exist.",
+    "resultsTitle": "Interaction Results for {{medicationName}}",
+    "resultsDescription": "Displaying potential food interactions for {{medicationName}}.",
+    "learnMore": "Learn More",
+    "mechanismOfAction": "Mechanism of Action",
+    "patientRecommendations": "Patient Recommendations",
+    "listen": "Listen to interaction",
+    "severe": "Severe",
+    "moderate": "Moderate",
+    "mild": "Mild",
+    "noInteractionsFound": "No significant food-drug interactions were found for {{medicationName}}."
   }
 }

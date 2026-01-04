@@ -10,13 +10,19 @@ import { Button } from '../ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible';
 import { Separator } from '../ui/separator';
-import { SeverityBadge, type Severity } from './severity-badge';
+import { SeverityBadge, type Severity, type SeverityBadgeTranslations } from './severity-badge';
 
 type Recommendation = GenerateTailoredRecommendationsOutput['recommendations'][0];
 type AudioState = 'idle' | 'loading' | 'playing' | 'paused';
 
+export type InteractionDisplayTranslations = SeverityBadgeTranslations & {
+    learnMore: string;
+    mechanismOfAction: string;
+    patientRecommendations: string;
+    listen: string;
+}
 
-export function InteractionDisplay({ recommendation }: { recommendation: Recommendation }) {
+export function InteractionDisplay({ recommendation, translations }: { recommendation: Recommendation; translations: InteractionDisplayTranslations }) {
     const [audioState, setAudioState] = useState<AudioState>('idle');
     const [audio, setAudio] = useState<HTMLAudioElement | null>(null);
     const { toast } = useToast();
@@ -99,11 +105,11 @@ export function InteractionDisplay({ recommendation }: { recommendation: Recomme
                 <CardTitle className="flex items-center gap-2 font-headline text-xl text-foreground">
                     {recommendation.foodName}
                 </CardTitle>
-                <SeverityBadge severity={severity} />
+                <SeverityBadge severity={severity} translations={translations} />
               </div>
               <Button variant="ghost" size="icon" onClick={handlePlayPause} disabled={audioState === 'loading'}>
                 {renderAudioIcon()}
-                <span className="sr-only">Listen to interaction</span>
+                <span className="sr-only">{translations.listen}</span>
               </Button>
             </div>
             <CardDescription className="pt-2 text-base">
@@ -118,7 +124,7 @@ export function InteractionDisplay({ recommendation }: { recommendation: Recomme
                   <CollapsibleTrigger asChild>
                     <Button variant="link" className="p-0 h-auto text-muted-foreground">
                         <Workflow className="mr-2 h-4 w-4" />
-                        Learn More
+                        {translations.learnMore}
                     </Button>
                   </CollapsibleTrigger>
                   <CollapsibleContent className="pt-4 space-y-6">
@@ -126,7 +132,7 @@ export function InteractionDisplay({ recommendation }: { recommendation: Recomme
                         <div className="space-y-3">
                             <h4 className="font-semibold text-foreground flex items-center gap-2">
                                 <Workflow className="h-5 w-5 text-primary" />
-                                Mechanism of Action
+                                {translations.mechanismOfAction}
                             </h4>
                             <ul className="space-y-2 pl-2">
                                 {recommendation.mechanismOfAction.map((step, index) => (
@@ -142,7 +148,7 @@ export function InteractionDisplay({ recommendation }: { recommendation: Recomme
                         <div className="space-y-3">
                             <h4 className="font-semibold text-foreground flex items-center gap-2">
                                 <ShieldCheck className="h-5 w-5 text-primary" />
-                                Patient Recommendations
+                                {translations.patientRecommendations}
                             </h4>
                             <ul className="space-y-2 pl-2">
                                 {recommendation.patientActions.map((action, index) => (

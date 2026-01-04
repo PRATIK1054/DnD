@@ -1,16 +1,27 @@
+
 'use client';
 
 import { type GenerateTailoredRecommendationsOutput } from '@/ai/flows/generate-tailored-recommendations';
 import { Card, CardContent } from '@/components/ui/card';
-import { InteractionDisplay } from './interaction-display';
+import { InteractionDisplay, type InteractionDisplayTranslations } from './interaction-display';
 import { AlertTriangle } from 'lucide-react';
+
+export type InteractionListTranslations = InteractionDisplayTranslations & {
+  noResultsTitle: string;
+  noResultsDescription: string;
+  resultsTitle: string;
+  resultsDescription: string;
+  noInteractionsFound: string;
+}
 
 export function InteractionList({
   results,
-  medicationName
+  medicationName,
+  translations
 }: {
   results: GenerateTailoredRecommendationsOutput | null;
   medicationName: string;
+  translations: InteractionListTranslations;
 }) {
 
   if (!results) {
@@ -18,9 +29,9 @@ export function InteractionList({
       <Card className="mt-4">
         <CardContent className="flex flex-col items-center justify-center text-center py-16 px-4">
           <AlertTriangle className="w-16 h-16 text-amber-500" />
-          <h2 className="text-2xl font-bold font-headline text-foreground mt-4">No Results</h2>
+          <h2 className="text-2xl font-bold font-headline text-foreground mt-4">{translations.noResultsTitle}</h2>
           <p className="mt-2 text-muted-foreground max-w-md">
-            No interaction results were found. This could be because the AI service is unavailable or no significant interactions exist.
+            {translations.noResultsDescription}
           </p>
         </CardContent>
       </Card>
@@ -34,18 +45,18 @@ export function InteractionList({
             {medicationName}
           </h2>
           <p className="text-lg text-muted-foreground">
-            Displaying potential food interactions for {medicationName}.
+            {translations.resultsDescription.replace('{{medicationName}}', medicationName)}
           </p>
         </div>
 
         {results.recommendations.length > 0 ? (
           results.recommendations.map((rec, index) => (
-            <InteractionDisplay key={index} recommendation={rec} />
+            <InteractionDisplay key={index} recommendation={rec} translations={translations} />
           ))
         ) : (
           <Card>
             <CardContent>
-              <p className="py-6">No significant food-drug interactions were found for {medicationName}.</p>
+              <p className="py-6">{translations.noInteractionsFound.replace('{{medicationName}}', medicationName)}</p>
             </CardContent>
           </Card>
         )}
