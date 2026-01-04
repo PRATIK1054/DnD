@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { type GenerateTailoredRecommendationsOutput } from '@/ai/flows/generate-tailored-recommendations';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Volume2, Loader, Pause, Workflow, CheckCircle, ShieldCheck } from "lucide-react";
@@ -25,21 +25,23 @@ export type InteractionDisplayTranslations = SeverityBadgeTranslations & {
 
 export function InteractionDisplay({ recommendation, translations, locale }: { recommendation: Recommendation; translations: InteractionDisplayTranslations, locale: Locale }) {
     const [audioState, setAudioState] = useState<AudioState>('idle');
-    const [audio, setAudio] = useState<HTMLAudioElement | null>(null);
+    const audioRef = useRef<HTMLAudioElement | null>(null);
     const { toast } = useToast();
 
     useEffect(() => {
         // Cleanup audio element on component unmount
+        const audio = audioRef.current;
         return () => {
             if (audio) {
                 audio.pause();
-                setAudio(null);
             }
         };
-    }, [audio]);
+    }, []);
 
     const handlePlayPause = async () => {
         if (audioState === 'loading') return;
+
+        const audio = audioRef.current;
 
         if (audioState === 'playing' && audio) {
             audio.pause();
@@ -65,9 +67,12 @@ export function InteractionDisplay({ recommendation, translations, locale }: { r
                 
                 newAudio.onplay = () => setAudioState('playing');
                 newAudio.onpause = () => setAudioState('paused');
-                newAudio.onended = () => setAudioState('idle');
+                newAudio.onended = () => {
+                  setAudioState('idle');
+                  audioRef.current = null;
+                };
 
-                setAudio(newAudio);
+                audioRef.current = newAudio;
                 newAudio.play();
             } catch (error) {
                 console.error("Failed to generate or play audio:", error);
